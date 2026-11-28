@@ -1,0 +1,15 @@
+---
+// Starlight's head, and moving between pages without loading them, so the sidebar stays as it is.
+import Default from '@astrojs/starlight/components/Head.astro';
+import { ClientRouter } from 'astro:transitions';
+---
+
+<Default />
+<ClientRouter />
+<script is:inline>
+	// A page arrives without the theme, which a script sets as the first page loads: carry it over.
+	document.addEventListener('astro:before-swap', (event) => {
+		const theme = document.documentElement.dataset.theme;
+		if (theme) event.newDocument.documentElement.dataset.theme = theme;
+	});
+</script>

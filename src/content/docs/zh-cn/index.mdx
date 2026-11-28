@@ -1,0 +1,84 @@
+---
+title: CPUI
+description: 原生、轻量的 Rust 桌面界面框架：完全在 CPU 上渲染，占用小，启动快。
+template: splash
+hero:
+  title: '<span>用 Rust 构建原生桌面应用，</span><span>由 CPU 绘制</span>'
+  tagline: 即时模式的界面框架，不需要 GPU。一个窗口约占 27 MB 内存，小应用的可执行文件只有 2 MB。
+  actions:
+    - text: 开始使用
+      link: /zh-cn/guides/guide/
+      icon: right-arrow
+    - text: 组件
+      link: /zh-cn/components/
+      variant: minimal
+---
+
+import LiveView from '../../../components/LiveView.astro';
+
+<LiveView view="gallery" />
+
+<p class="caption">上方是实时运行的 CPUI，而非截图，可直接点击和输入。</p>
+
+<div class="features not-content">
+	<div>
+		<p class="title">原生</p>
+		<p>编译为本机程序，不内嵌浏览器。窗口、输入法、剪贴板、文件对话框和屏幕阅读器均使用系统自身的接口。</p>
+	</div>
+	<div>
+		<p class="title">轻量</p>
+		<p>一个窗口占用 27 MB 内存。小型应用的可执行文件仅 2 MB，在 macOS 上 0.1 秒内启动。</p>
+	</div>
+	<div>
+		<p class="title">高效</p>
+		<p>界面无变化时不重绘。完整绘制一帧约 0.1 毫秒，滚动十万行列表每帧约 0.2 毫秒。</p>
+	</div>
+	<div>
+		<p class="title">写法简洁</p>
+		<p>界面是一个描述当前内容的函数。数据保存在应用自身的结构体中，无需额外同步状态。</p>
+	</div>
+	<div>
+		<p class="title">多语言文字</p>
+		<p>正确显示中文、日文、韩文、阿拉伯文、希伯来文和泰文，支持输入法、文字选择和复制粘贴。</p>
+	</div>
+	<div>
+		<p class="title">40 余个组件</p>
+		<p>表格、树、长列表、选择框、日期选择器、对话框、菜单等，开箱即用。</p>
+	</div>
+</div>
+
+## 第一个窗口
+
+```rust
+use cpui::{App, Options, Ui};
+
+#[derive(Default)]
+struct Counter {
+    count: u32,
+    name: String,
+}
+
+impl App for Counter {
+    fn ui(&mut self, ui: &mut Ui<'_>) {
+        ui.column().p(24).gap(12).children(|ui| {
+            ui.heading(format_args!("点了 {} 次", self.count));
+            if ui.button("点击").primary().clicked() {
+                self.count += 1;
+            }
+            ui.text_input(&mut self.name).placeholder("名字");
+            ui.progress((f64::from(self.count) / 10.0).min(1.0)).w(200);
+        });
+    }
+}
+
+fn main() -> Result<(), cpui::Error> {
+    cpui::run(Options::default(), Counter::default())
+}
+```
+
+把 CPUI 加进项目，然后看[入门指南](/zh-cn/guides/guide/)：
+
+```toml
+[dependencies]
+cpui = "0.1.0"
+```

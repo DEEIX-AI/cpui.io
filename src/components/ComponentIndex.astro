@@ -1,0 +1,57 @@
+---
+// The component overview: every component, grouped as in the catalog.
+import { components, componentTitle, groupName } from '../lib/components';
+import { isChinese, localized } from '../lib/site';
+
+const chinese = isChinese(Astro.locals.starlightRoute.locale);
+const sorted = components.toSorted((a, b) => a.title.localeCompare(b.title));
+const groups = [...new Set(components.map((c) => c.group))].map((group) => ({
+	name: groupName(group, chinese),
+	members: sorted.filter((c) => c.group === group),
+}));
+---
+
+<div class="not-content">
+	{groups.map(({ name, members }) => (
+		<section>
+			<h2>{name}</h2>
+			<ul>
+				{members.map((c) => (
+					<li>
+						<a href={localized(`/components/${c.slug}/`, chinese)}>{componentTitle(c, chinese)}</a>
+					</li>
+				))}
+			</ul>
+		</section>
+	))}
+</div>
+
+<style>
+	section {
+		margin-top: 2rem;
+	}
+	h2 {
+		font-size: var(--sl-text-sm);
+		font-weight: 500;
+		color: var(--muted);
+	}
+	ul {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+		gap: 0.25rem 1.5rem;
+		margin: 0.75rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	a {
+		font-size: 0.9375rem;
+		font-weight: 500;
+		line-height: 2;
+		color: var(--foreground);
+		text-decoration: none;
+	}
+	a:hover {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+</style>

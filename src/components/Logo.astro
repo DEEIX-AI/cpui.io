@@ -1,0 +1,56 @@
+---
+// The CPUI mark: an isometric C beside a small cube, as in the CPUI repository's
+// `docs/images/logo.svg`. The front faces take the text color; the top and side faces are two
+// grays that follow the theme, as in `logo.svg` and `logo-dark.svg`.
+interface Props {
+	class?: string;
+}
+
+const faces = [
+	{ d: 'M19.88 40.00L26.80 36.00L26.80 16.00L19.88 20.00Z', tone: 'side' },
+	{ d: 'M19.88 40.00L40.66 52.00L47.59 48.00L26.80 36.00Z', tone: 'top' },
+	{ d: 'M12.95 8.00L40.66 24.00L47.59 20.00L19.88 4.00Z', tone: 'top' },
+	{ d: 'M40.66 32.00L47.59 28.00L47.59 20.00L40.66 24.00Z', tone: 'side' },
+	{ d: 'M40.66 60.00L47.59 56.00L47.59 48.00L40.66 52.00Z', tone: 'side' },
+	{
+		d: 'M12.95 8.00L40.66 24.00L40.66 32.00L19.88 20.00L19.88 40.00L40.66 52.00L40.66 60.00L12.95 44.00Z',
+		tone: 'front',
+	},
+	{ d: 'M37.20 36.00L44.12 40.00L51.05 36.00L44.12 32.00Z', tone: 'top' },
+	{ d: 'M44.12 48.00L51.05 44.00L51.05 36.00L44.12 40.00Z', tone: 'side' },
+	{ d: 'M37.20 36.00L44.12 40.00L44.12 48.00L37.20 44.00Z', tone: 'front' },
+];
+---
+
+<svg class:list={['logo', Astro.props.class]} viewBox="0 0 64 64" aria-hidden="true">
+	{faces.map(({ d, tone }) => (
+		<path d={d} class={tone} />
+	))}
+</svg>
+
+<style>
+	path {
+		stroke-width: 0.25;
+		stroke-linejoin: round;
+	}
+	.front {
+		fill: currentColor;
+		stroke: currentColor;
+	}
+	.top {
+		fill: #d4d4d4;
+		stroke: #d4d4d4;
+	}
+	.side {
+		fill: #a3a3a3;
+		stroke: #a3a3a3;
+	}
+	:global([data-theme='dark']) .top {
+		fill: #404040;
+		stroke: #404040;
+	}
+	:global([data-theme='dark']) .side {
+		fill: #737373;
+		stroke: #737373;
+	}
+</style>

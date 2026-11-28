@@ -1,0 +1,18 @@
+{
+	"site.nav.label": "Site",
+	"site.nav.docs": "Docs",
+	"site.nav.components": "Components",
+	"site.nav.icons": "Icons",
+	"site.language.short": "中",
+	"site.language.name": "简体中文",
+	"site.theme.toggle": "Toggle theme",
+	"site.hero.release": "The first release",
+	"site.gallery.label": "CPUI's widget gallery, running in this page",
+	"site.icons.label": "CPUI's built-in icons, running in this page",
+	"site.icons.browse": "Browse all icons",
+	"site.component.basic": "Basic",
+	"site.component.reference": "API reference",
+	"site.component.setting": "Setting",
+	"site.component.description": "Description",
+	"site.component.shared": "Settings and results every widget has"
+}

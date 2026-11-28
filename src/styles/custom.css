@@ -1,0 +1,486 @@
+/*
+ * Monochrome: neutral grays without tint, the foreground color for interactive elements, small
+ * type, and structure from spacing rather than lines. The live examples use the page background
+ * as their window background (`tools/site-live` in the CPUI repository defines the same two
+ * colors), so they need no frame.
+ */
+:root {
+	--background: #0a0a0a;
+	--foreground: #fafafa;
+	--body: #d4d4d4;
+	--muted: #a3a3a3;
+	--border: #262626;
+	--subtle: #141414;
+	--hover: #1f1f1f;
+	--accent: #fafafa;
+	--on-accent: #0a0a0a;
+
+	--sl-color-bg: var(--background);
+	--sl-color-bg-nav: var(--background);
+	--sl-color-bg-sidebar: var(--background);
+	--sl-color-bg-inline-code: var(--hover);
+	--sl-color-hairline: var(--border);
+	--sl-color-hairline-light: var(--border);
+	--sl-color-hairline-shade: var(--border);
+	--sl-color-text: var(--body);
+	--sl-color-text-accent: var(--foreground);
+	--sl-color-accent-low: var(--hover);
+	--sl-color-accent: var(--muted);
+	--sl-color-accent-high: var(--foreground);
+	--sl-color-white: var(--foreground);
+	--sl-color-gray-1: #e5e5e5;
+	--sl-color-gray-2: var(--body);
+	--sl-color-gray-3: var(--muted);
+	--sl-color-gray-4: #525252;
+	--sl-color-gray-5: var(--border);
+	--sl-color-gray-6: var(--subtle);
+	--sl-color-black: var(--background);
+
+	--sl-font:
+		'IBM Plex Sans Variable', ui-sans-serif, system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+	--sl-font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, 'PingFang SC', 'Microsoft YaHei', monospace;
+	--sl-text-base: 0.9375rem;
+	--sl-text-sm: 0.8125rem;
+	--sl-text-xs: 0.75rem;
+	--sl-text-h1: 1.875rem;
+	--sl-text-h2: 1.3125rem;
+	--sl-text-h3: 1.0625rem;
+	--sl-text-h4: 0.9375rem;
+	--sl-text-h5: 0.9375rem;
+	--sl-line-height: 1.75;
+	--sl-line-height-headings: 1.3;
+	--sl-nav-height: 3.5rem;
+	--sl-nav-pad-x: 1.5rem;
+	--sl-sidebar-width: 15rem;
+	--sl-sidebar-pad-x: 1.5rem;
+	--sl-content-width: 46rem;
+	--sl-content-pad-x: 2rem;
+	--sl-content-margin-inline: auto;
+	--sl-shadow-sm: none;
+	--sl-shadow-md: none;
+	--sl-shadow-lg: none;
+}
+
+:root[data-theme='light'] {
+	--background: #ffffff;
+	--foreground: #0a0a0a;
+	--body: #404040;
+	--muted: #737373;
+	--border: #e5e5e5;
+	--subtle: #fafafa;
+	--hover: #f5f5f5;
+	--accent: #0a0a0a;
+	--on-accent: #ffffff;
+
+	--sl-color-gray-1: #0a0a0a;
+	--sl-color-gray-4: #a3a3a3;
+	--sl-color-gray-7: var(--subtle);
+}
+
+body {
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+::selection {
+	background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+/* Group labels in the sidebar and table of contents: small, medium weight, muted. */
+nav.sidebar .large,
+nav.sidebar .group-label .large,
+starlight-toc h2 {
+	font-size: var(--sl-text-sm);
+	font-weight: 500;
+	letter-spacing: 0;
+	color: var(--muted);
+}
+
+/* The header and sidebars sit on the page without dividing lines. */
+header.header {
+	border-bottom: 1px solid transparent;
+	background: var(--background);
+}
+/* A line under the header once the page scrolls beneath it, where scroll timelines are supported. */
+@supports (animation-timeline: scroll()) {
+	header.header {
+		animation: header-line linear both;
+		animation-timeline: scroll();
+		animation-range: 0 1.5rem;
+	}
+	@keyframes header-line {
+		to {
+			border-bottom-color: var(--border);
+		}
+	}
+}
+.sidebar-pane {
+	border-inline-end: 0;
+}
+.right-sidebar {
+	border-inline-start: 0;
+}
+
+site-search button[data-open-modal] {
+	height: 2rem;
+	min-width: 12rem;
+	padding-inline: 0.75rem;
+	border: 0;
+	border-radius: 0.5rem;
+	background: var(--hover);
+	color: var(--muted);
+	font-size: var(--sl-text-sm);
+	box-shadow: none;
+}
+site-search button[data-open-modal] > svg {
+	display: none;
+}
+site-search button[data-open-modal] kbd {
+	padding: 0;
+	background: transparent;
+	border: 0;
+	font-family: var(--sl-font);
+	font-size: 0.6875rem;
+	color: var(--muted);
+}
+
+/* Sidebar. */
+nav.sidebar .sidebar-content {
+	padding-top: 1.5rem;
+}
+nav.sidebar ul {
+	padding: 0;
+}
+nav.sidebar ul ul li {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+nav.sidebar .top-level > li + li {
+	margin-top: 1.75rem;
+}
+nav.sidebar summary {
+	padding: 0 0 0.25rem;
+	pointer-events: none;
+}
+nav.sidebar summary svg {
+	display: none;
+}
+nav.sidebar a {
+	display: block;
+	width: fit-content;
+	margin-inline-start: -0.5rem;
+	padding: 0.25rem 0.5rem;
+	border-radius: 0.375rem;
+	color: var(--body);
+	font-size: var(--sl-text-sm);
+	font-weight: 450;
+	line-height: 1.5;
+}
+nav.sidebar a:hover {
+	background: none;
+	color: var(--foreground);
+	font-weight: 450;
+}
+/* The current page is in the foreground color on a soft fill. */
+nav.sidebar a[aria-current='page'],
+nav.sidebar a[aria-current='page']:hover {
+	background: var(--hover);
+	color: var(--foreground);
+	font-weight: 500;
+}
+
+/* Table of contents. */
+starlight-toc h2 {
+	margin-bottom: 0.5rem;
+}
+starlight-toc a {
+	/* Under the label, not indented from it. */
+	--pad-inline: 0rem;
+	padding-block: 0.1875rem;
+	font-size: var(--sl-text-sm);
+	color: var(--muted);
+}
+starlight-toc a:hover {
+	color: var(--foreground);
+}
+starlight-toc a[aria-current='true'] {
+	color: var(--foreground);
+	font-weight: 500;
+}
+
+/* Content. */
+.content-panel {
+	padding-block: 2rem;
+}
+.content-panel + .content-panel {
+	border-top: 0;
+	padding-top: 0;
+}
+.content-panel h1#_top {
+	font-size: var(--sl-text-h1);
+	font-weight: 600;
+	letter-spacing: -0.025em;
+}
+.sl-markdown-content :is(h2, h3, h4):not(:where(.not-content *)) {
+	font-weight: 600;
+	letter-spacing: -0.015em;
+	color: var(--foreground);
+}
+.sl-markdown-content h2:not(:where(.not-content *)) {
+	margin-top: 3rem;
+}
+.sl-markdown-content :is(h3, h4):not(:where(.not-content *)) {
+	margin-top: 2rem;
+}
+.sl-markdown-content a:not(:where(.not-content *)) {
+	color: var(--foreground);
+	font-weight: 500;
+	text-decoration: underline;
+	text-decoration-color: var(--border);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 4px;
+}
+.sl-markdown-content a:not(:where(.not-content *)):hover {
+	text-decoration-color: var(--foreground);
+}
+.sl-markdown-content code:not(:where(.not-content *, pre *)) {
+	padding: 0.125rem 0.3125rem;
+	border-radius: 0.3125rem;
+	background: var(--hover);
+	color: var(--foreground);
+	font-size: 0.85em;
+}
+.sl-markdown-content a code:not(:where(.not-content *)) {
+	background: none;
+	padding: 0;
+}
+.sl-markdown-content table:not(:where(.not-content *)) {
+	font-size: var(--sl-text-sm);
+}
+.sl-markdown-content :is(th, td):not(:where(.not-content *)) {
+	padding: 0.5rem 1rem 0.5rem 0;
+	border-bottom: 1px solid var(--border);
+}
+.sl-markdown-content th:not(:where(.not-content *)) {
+	color: var(--muted);
+	font-weight: 500;
+}
+.sl-markdown-content tr:nth-child(2n):not(:where(.not-content *)) {
+	background: none;
+}
+.sl-markdown-content blockquote:not(:where(.not-content *)) {
+	border-inline-start: 2px solid var(--border);
+	color: var(--muted);
+}
+
+/* Code blocks: a soft gray block without a frame or title bar. */
+.expressive-code .frame {
+	border-radius: 0.625rem;
+}
+.expressive-code .frame pre {
+	border: 0;
+	border-radius: 0.625rem;
+}
+.expressive-code .frame .header {
+	display: none;
+}
+.expressive-code pre > code {
+	padding-block: 0.875rem;
+}
+
+/* Landing page. */
+.features {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 2rem 2.5rem;
+	margin-block: 4rem;
+}
+@media (max-width: 50rem) {
+	.features {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+@media (max-width: 32rem) {
+	.features {
+		grid-template-columns: 1fr;
+	}
+}
+.features > div {
+	padding-top: 1rem;
+	border-top: 1px solid var(--border);
+}
+.features p {
+	margin: 0;
+	font-size: var(--sl-text-sm);
+	line-height: 1.65;
+	color: var(--muted);
+}
+.features p.title {
+	margin-bottom: 0.375rem;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	color: var(--foreground);
+}
+.sl-link-button {
+	height: 2.25rem;
+	padding: 0 0.875rem;
+	border-radius: 0.375rem;
+	font-size: var(--sl-text-sm);
+	font-weight: 500;
+	line-height: 1;
+}
+.sl-link-button.primary {
+	border: 1px solid var(--accent);
+	background: var(--accent);
+	color: var(--on-accent);
+}
+.sl-link-button.primary:hover {
+	opacity: 0.9;
+}
+.sl-link-button.minimal {
+	border: 0;
+	background: var(--hover);
+	color: var(--foreground);
+}
+.sl-link-button svg {
+	font-size: 0.875rem;
+}
+
+/* Previous and next. */
+.pagination-links {
+	margin-top: 1rem;
+}
+.pagination-links a {
+	padding: 0.625rem 0.875rem;
+	border: 0;
+	border-radius: 0.5rem;
+	background: var(--subtle);
+	box-shadow: none;
+	color: var(--muted);
+	font-size: var(--sl-text-xs);
+}
+.pagination-links a:hover {
+	background: var(--hover);
+}
+.pagination-links .link-title {
+	font-size: var(--sl-text-sm);
+	font-weight: 500;
+	color: var(--foreground);
+}
+footer .meta {
+	font-size: var(--sl-text-xs);
+}
+
+/* Thin, unobtrusive scrollbars. */
+.expressive-code pre,
+nav.sidebar,
+.sidebar-pane,
+.right-sidebar {
+	scrollbar-width: thin;
+	scrollbar-color: var(--border) transparent;
+}
+
+/* The copy button masks the code beneath it instead of overlapping it. */
+.expressive-code .copy button {
+	background: var(--subtle);
+	box-shadow: -0.5rem 0 0.5rem 0.25rem var(--subtle);
+}
+.sl-markdown-content p.caption {
+	margin-top: 2rem;
+	font-size: var(--sl-text-sm);
+	color: var(--muted);
+	text-align: center;
+}
+
+/* Navigation swaps the content immediately, without a fade. */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+	animation: none;
+}
+
+/* During a theme change, colors fade with the same timing as CPUI's: 0.24 s, easing out. */
+html.theming,
+html.theming *,
+html.theming *::before,
+html.theming *::after {
+	transition:
+		background-color 0.24s cubic-bezier(0.5, 1, 0.89, 1),
+		border-color 0.24s cubic-bezier(0.5, 1, 0.89, 1),
+		color 0.24s cubic-bezier(0.5, 1, 0.89, 1),
+		fill 0.24s cubic-bezier(0.5, 1, 0.89, 1) !important;
+}
+
+/* The table of contents above the page on narrow screens: one line aligned with the text, hidden
+   on pages without sections. */
+mobile-starlight-toc nav {
+	border-top: 0;
+	background-color: var(--sl-color-bg);
+}
+mobile-starlight-toc summary {
+	padding-inline: var(--sl-content-pad-x);
+	border-bottom-color: var(--border);
+	font-size: var(--sl-text-sm);
+}
+mobile-starlight-toc .toggle {
+	gap: 0.125rem;
+	border: 0;
+	padding: 0;
+	background: none;
+	color: var(--muted);
+}
+mobile-starlight-toc details .toggle:hover,
+mobile-starlight-toc details[open] .toggle {
+	color: var(--foreground);
+}
+mobile-starlight-toc .caret {
+	opacity: 0.6;
+}
+mobile-starlight-toc .display-current {
+	color: var(--foreground);
+}
+mobile-starlight-toc .dropdown {
+	border: 0;
+	border-bottom: 1px solid var(--border);
+	box-shadow: none;
+	background-color: var(--sl-color-bg);
+	padding-inline: calc(var(--sl-content-pad-x) - 1rem);
+}
+mobile-starlight-toc:not(:has(li + li)) {
+	display: none;
+}
+html:has(mobile-starlight-toc:not(:has(li + li))) {
+	--sl-mobile-toc-height: 0rem;
+}
+mobile-starlight-toc .dropdown ul {
+	padding-block: 0.375rem;
+}
+mobile-starlight-toc .dropdown a {
+	border-top: 0;
+	padding-block: 0.375rem;
+	color: var(--muted);
+}
+mobile-starlight-toc .dropdown a[aria-current='true'] {
+	color: var(--foreground);
+}
+mobile-starlight-toc .dropdown a::after {
+	display: none;
+}
+
+/* A live example: CPUI's canvas covers the stage and fades in once it has drawn. */
+.live-stage {
+	position: relative;
+}
+.live-stage canvas {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	outline: none;
+	opacity: 0;
+	transition: opacity 0.15s;
+}
+.live-stage.live canvas {
+	opacity: 1;
+}

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+# Written by scripts/sync.mjs from the CPUI repository.
+src/content/docs/guides/
+src/content/docs/zh-cn/guides/
+src/content/docs/components/
+src/content/docs/zh-cn/components/
+src/data/snippets.json
+src/data/components.json
+src/data/shared.json
+src/content/docs/icons/
+src/content/docs/zh-cn/icons/
+src/data/icon-categories.json
