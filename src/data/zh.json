@@ -402,7 +402,7 @@
 		"Whether the section starts expanded the first time it appears.": "分区首次出现时是否展开。",
 		"Places the section; `f` declares its content while expanded. Returns the result of `f`, or `None` while collapsed. The height follows the theme's motion when the section opens or closes, and `f` still runs until the closing transition has finished.": "放入分区；展开时由 `f` 声明内容。返回 `f` 的结果，折叠时返回 `None`。分区打开或关闭时，高度按主题的动效过渡；关闭过渡结束前 `f` 仍会执行。",
 		"A note below the control.": "控件下方的说明。",
-		"An error in the danger color below the control, whose value is reported as invalid. Pass it only while there is one, as with `when_some`.": "在控件下方用危险色显示错误，同时把控件的值报告为无效。只在有错误时传入，例如用 `when_some`。",
+		"An error in the danger color below the control, whose value is reported as invalid. Text inputs, selects, comboboxes and pickers in the field also take the danger color in their border and focus ring, unless `error_frame` turns that off. Pass it only while there is one, as with `when_some`.": "在控件下方用危险色显示错误，同时把控件的值报告为无效。字段里的输入框、选择框、组合框和日期等选择器，边框和焦点环也会变成危险色，除非用 `error_frame` 关闭。只在有错误时传入，例如用 `when_some`。",
 		"Adds an asterisk to the label and reports the control as required. The application still checks the value.": "给标签加星号，并把控件标为必填。值仍要由应用自己检查。",
 		"Places the field with the control declared by `f`, and returns the result of `f`.": "放入字段，控件在 `f` 里声明；返回 `f` 的结果。",
 		"Places the form with the fields declared by `f`, and returns the result of `f`.": "放入表单，字段在 `f` 里声明；返回 `f` 的结果。",
@@ -560,6 +560,8 @@
 		"The title, which also names the drawer for screen readers.": "标题，同时也是屏幕阅读器读到的抽屉名称。",
 		"A line under the title, in muted text.": "标题下面的一行说明，用较淡的文字。",
 		"The width of the content, 480 by default; the drawer itself is as wide as the window, and the content is in the middle of it. A window narrower than this is filled.": "内容的宽度，默认 480；抽屉本身和窗口一样宽，内容居中。窗口比这个值窄时填满窗口。",
-		"Declares the content with `f` while open: a column under the title.": "打开时用 `f` 声明内容：标题下面的一列。"
+		"Declares the content with `f` while open: a column under the title.": "打开时用 `f` 声明内容：标题下面的一列。",
+		"Whether an `error` also frames the control in the danger color; on by default. Off, only the message below the control shows the error.": "`error` 是否同时用危险色框住控件，默认开启。关闭后，只由控件下方的文字提示错误。",
+		"Takes text while it has focus: typed, pasted and composed with an input method, read with `Ui::ime_on` or, while drawing, `Painter::ime`. The canvas draws the text and the composition itself, and tells the input method where the caret is with `Painter::ime_caret`, so the candidate window opens there.": "聚焦时接收文字：键入、粘贴以及用输入法组字，用 `Ui::ime_on` 读取，绘制时也可以用 `Painter::ime`。画布自己绘制文字和组字内容，并用 `Painter::ime_caret` 告诉输入法光标在哪里，候选窗口就在那里打开。"
 	}
 }
