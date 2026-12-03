@@ -20,6 +20,11 @@ const page = (en, zh, slug) => ({ label: en, translations: { 'zh-CN': zh }, slug
 
 export default defineConfig({
 	site: 'https://cpui.io',
+	// Pages of renamed components, kept for links to them.
+	redirects: {
+		'/components/custom': '/components/custom-area/',
+		'/zh-cn/components/custom': '/zh-cn/components/custom-area/',
+	},
 	integrations: [
 		starlight({
 			title: 'CPUI',
@@ -83,6 +88,7 @@ export default defineConfig({
 						page('Theming', '主题', 'guides/theming'),
 						page('Internationalization', '国际化', 'guides/i18n'),
 						page('Custom widgets', '自定义组件', 'guides/widgets'),
+						page('Notifications', '系统通知', 'guides/notifications'),
 						page('Packaging and distribution', '打包与分发', 'guides/distribution'),
 					],
 				},

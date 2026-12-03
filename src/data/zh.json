@@ -1,6 +1,7 @@
 {
 	"titles": {
 		"text": "文字",
+		"rich-text": "富文本",
 		"heading": "标题",
 		"title": "大标题",
 		"icon": "图标",
@@ -65,7 +66,7 @@
 		"separator": "分隔线",
 		"spacer": "空白",
 		"canvas": "画布",
-		"custom": "自定义绘制",
+		"custom-area": "自定义绘制",
 		"accordion": "手风琴",
 		"toggle-group": "切换按钮组",
 		"drawer": "抽屉"
@@ -562,6 +563,21 @@
 		"The width of the content, 480 by default; the drawer itself is as wide as the window, and the content is in the middle of it. A window narrower than this is filled.": "内容的宽度，默认 480；抽屉本身和窗口一样宽，内容居中。窗口比这个值窄时填满窗口。",
 		"Declares the content with `f` while open: a column under the title.": "打开时用 `f` 声明内容：标题下面的一列。",
 		"Whether an `error` also frames the control in the danger color; on by default. Off, only the message below the control shows the error.": "`error` 是否同时用危险色框住控件，默认开启。关闭后，只由控件下方的文字提示错误。",
-		"Takes text while it has focus: typed, pasted and composed with an input method, read with `Ui::ime_on` or, while drawing, `Painter::ime`. The canvas draws the text and the composition itself, and tells the input method where the caret is with `Painter::ime_caret`, so the candidate window opens there.": "聚焦时接收文字：键入、粘贴以及用输入法组字，用 `Ui::ime_on` 读取，绘制时也可以用 `Painter::ime`。画布自己绘制文字和组字内容，并用 `Painter::ime_caret` 告诉输入法光标在哪里，候选窗口就在那里打开。"
+		"Takes text while it has focus: typed, pasted and composed with an input method, read with `Ui::ime_on` or, while drawing, `Painter::ime`. The canvas draws the text and the composition itself, and tells the input method where the caret is with `Painter::ime_caret`, so the candidate window opens there.": "聚焦时接收文字：键入、粘贴以及用输入法组字，用 `Ui::ime_on` 读取，绘制时也可以用 `Painter::ime`。画布自己绘制文字和组字内容，并用 `Painter::ime_caret` 告诉输入法光标在哪里，候选窗口就在那里打开。",
+		"A paragraph made of runs that each have their own style: bold, italic, inline code, colors, links and tags, declared in order by `build`. It wraps to its container's width in the inherited color and size, as `text` does.": "由多段文字组成的段落，每段有自己的样式：粗体、斜体、行内代码、颜色、链接和标签，在 `build` 里按顺序声明。它和 `text` 一样按容器宽度折行，使用继承的颜色和字号。",
+		"Styled runs, links and tags in one paragraph": "一个段落里的多种样式、链接和标签",
+		"Places the widget and returns how many clicks in a row this frame's click completes, or 0; see `Response::clicks`.": "放置组件，返回这一帧完成的点击是连续第几次，没有点击时为 0；见 `Response::clicks`。",
+		"The font size of every run, in logical pixels.": "所有文字段的字号，单位为逻辑像素。",
+		"The color of runs without their own.": "没有自己设置颜色的文字段使用的颜色。",
+		"The secondary text color (`Theme::muted_foreground`) for runs without their own.": "没有自己设置颜色的文字段使用次要文字颜色（`Theme::muted_foreground`）。",
+		"Lets the user select across the runs and copy them as plain text.": "用户可以跨文字段选中，并以纯文本复制。",
+		"Places the paragraph and returns the key of the link or tag clicked this frame, or activated with Enter or Space.": "放置段落，返回这一帧被点击、或用回车或空格激活的链接或标签的键。",
+		"Keeps a scroll area at its end while it is there: the bottom, or the right of a horizontal area. Content added at the end stays in view, as in a chat or a log, until the user scrolls away, and follows again once they scroll back. The area starts at its end. Other containers ignore it.": "滚动区域位于末端时让它保持在末端：底部，横向区域则是右端。末尾新增的内容会留在视野里，像聊天或日志那样，直到用户滚走；滚回末端后又会继续跟随。区域初始就在末端。其他容器忽略这个设置。",
+		"Makes the container work as a title bar: dragging its empty space moves the window, and a double click there does what it does on the title bar, such as zoom or maximize. The widgets inside keep their clicks. Disabled, it does neither; a scroll area or an overlay ignores it.": "让容器充当标题栏：拖动其中的空白处会移动窗口，在空白处双击执行标题栏的双击动作，例如缩放或最大化。里面的组件照常响应点击。停用时两者都不生效；滚动区域和浮层忽略这个设置。",
+		"Keeps the list at its last row while it is there. Rows added at the end stay in view, as in a chat or a log, until the user scrolls away, and follow again once they scroll back. The list starts at its end.": "列表位于最后一行时让它保持在那里。末尾新增的行会留在视野里，像聊天或日志那样，直到用户滚走；滚回末端后又会继续跟随。列表初始就在末端。",
+		"Declares that painting fills the whole area opaquely, so the background fill is skipped.": "声明绘制会不透明地铺满整个区域，从而跳过背景填充。",
+		"The content revision: the area is redrawn only when it or the area's position changes. Without one, it is redrawn every frame.": "内容的版本号：只有它或区域的位置变化时才重新绘制。不设置时每帧都重新绘制。",
+		"Keys the area handles while it has focus, read with `Ui::key_pressed_on`; the rest of the window, through `Ui::key_pressed`, no longer sees them then. Also makes it focusable.": "区域聚焦时处理的按键，用 `Ui::key_pressed_on` 读取；这期间窗口其他地方通过 `Ui::key_pressed` 收不到它们。同时让区域可以获得焦点。",
+		"Takes text while it has focus: typed, pasted and composed with an input method, read with `Ui::ime_on`. The area draws the text and the composition itself, and tells the input method where the caret is with `Ui::set_ime_caret`, so the candidate window opens there.": "聚焦时接收文字：键入、粘贴以及用输入法组字，用 `Ui::ime_on` 读取。区域自己绘制文字和组字内容，并用 `Ui::set_ime_caret` 告诉输入法光标在哪里，候选窗口就在那里打开。"
 	}
 }

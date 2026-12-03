@@ -18,6 +18,7 @@ const pages = [
 	'theming',
 	'i18n',
 	'widgets',
+	'notifications',
 	'distribution',
 	'design',
 	'performance',
