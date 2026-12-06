@@ -31,7 +31,9 @@ const method = component.method;
 const anchored = ['color_picker', 'date_picker', 'popover', 'dropdown_menu', 'menu_bar'].includes(method);
 const tall =
 	anchored ||
-	['select', 'combobox', 'dialog', 'alert_dialog', 'sheet', 'drawer', 'toast', 'context_menu'].includes(method);
+	['select', 'combobox', 'dialog', 'alert_dialog', 'sheet', 'drawer', 'toast', 'context_menu', 'hover_card'].includes(
+		method,
+	);
 // Popover examples whose popup is a line or two need less room.
 const low = (what: string) => method === 'popover' && what !== 'With a form';
 // Widgets that scroll keep the wheel; elsewhere it scrolls the page.
