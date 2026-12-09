@@ -57,8 +57,9 @@ const sections = [
 	</div>
 </div>
 
-<!-- The live examples' app keeps its own canvas here, across pages. -->
-<div id="cpui-host" transition:persist="cpui-host" aria-hidden="true"></div>
+<!-- The live examples' app keeps its own canvas here, across pages. It is inert: neither read out nor
+     reached by the keyboard. -->
+<div id="cpui-host" transition:persist="cpui-host" inert></div>
 
 <script>
 	// Shares its setting with Starlight's theme selector, which the mobile menu still uses. One

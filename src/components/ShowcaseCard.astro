@@ -1,7 +1,8 @@
 ---
 // One project of the showcase: its cover, then the name, what it does, and who made it under what
 // license. An application's cover is its screenshot from the top at 16:9; a library's is its name.
-// A label, when given, is set small above the name.
+// A label, when given, is set small above the name. The name is a heading of the given level, so
+// that the page's headings stay in order.
 import { Image } from 'astro:assets';
 import type { ComponentProps } from 'astro/types';
 import type { CollectionEntry } from 'astro:content';
@@ -12,19 +13,23 @@ interface Props {
 	label?: string;
 	/** Covers in sight when the page opens load at once; the rest wait until they are near. */
 	eager?: boolean;
+	level?: 2 | 3;
 }
 
-const { project: p, chinese, label, eager = false } = Astro.props;
-// The covers are cut to the card here, at twice its width for dense screens.
+const { project: p, chinese, label, eager = false, level = 3 } = Astro.props;
+const Heading = `h${level}` as 'h2' | 'h3';
+// The covers are cut to the card here, in the widths that its place on the page can ask for: the
+// page's width less its margins, half of that, or a third. The browser takes the closest it needs.
 const cover = {
 	width: 640,
 	height: 360,
-	densities: [1, 2],
+	widths: [360, 480, 640, 960],
+	sizes: '(max-width: 36rem) calc(100vw - 4rem), (max-width: 60rem) calc(50vw - 2.75rem), 23rem',
 	format: 'webp',
 	fit: 'cover',
 	position: 'top',
 	alt: '',
-	loading: eager ? 'eager' : 'lazy',
+	...(eager ? { priority: true } : { loading: 'lazy' as const }),
 } satisfies Partial<ComponentProps<typeof Image>>;
 ---
 
@@ -42,7 +47,7 @@ const cover = {
 	{label && <span class="label">{label}</span>}
 	<div class="title">
 		{p.icon && <Image src={p.icon} alt="" width={20} height={20} densities={[2, 3]} format="webp" />}
-		<h3>{p.name}</h3>
+		<Heading>{p.name}</Heading>
 		<span class="arrow" aria-hidden="true">
 			↗
 		</span>
@@ -128,7 +133,7 @@ const cover = {
 		width: 1.25rem;
 		height: 1.25rem;
 	}
-	h3 {
+	.title :is(h2, h3) {
 		margin: 0;
 		font-size: 0.9375rem;
 		font-weight: 600;

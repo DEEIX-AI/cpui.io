@@ -51,7 +51,13 @@ const label = (p: (typeof projects)[number]) =>
 			<ul>
 				{section.projects.map((p, column) => (
 					<li>
-						<ShowcaseCard project={p} {chinese} label={label(p)} eager={row === 0 && column < 3} />
+						<ShowcaseCard
+							project={p}
+							{chinese}
+							label={label(p)}
+							eager={row === 0 && column < 3}
+							level={section.name ? 3 : 2}
+						/>
 					</li>
 				))}
 			</ul>
