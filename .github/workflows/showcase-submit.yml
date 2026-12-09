@@ -1,0 +1,93 @@
+# Turns an accepted showcase issue into a pull request into `dev`. A maintainer reads the issue and
+# adds the label `accepted`; the workflow then writes the project's folder from the form, checks it
+# as CI does, and opens the pull request. It never merges: that stays a human step.
+#
+# Adding a label needs triage rights, so a submitter cannot start this. The issue's text is data:
+# `scripts/submit-showcase.mjs` parses and checks each field, and no part of it reaches a shell. A
+# pull request opened with the workflow token does not start other workflows, so the checks that CI
+# runs are run here before it is opened.
+
+name: Showcase submission
+
+on:
+  issues:
+    types: [labeled]
+
+permissions: {}
+
+jobs:
+  add:
+    name: Open the pull request
+    if: >-
+      github.repository == 'DEEIX-AI/cpui.io'
+      && github.event.label.name == 'accepted'
+      && contains(github.event.issue.labels.*.name, 'showcase')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    concurrency:
+      group: showcase-${{ github.event.issue.number }}
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: dev
+      - name: Check out CPUI
+        run: git clone --depth 1 --branch main https://github.com/DEEIX-AI/cpui.git ../cpui
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Create and check the project
+        id: project
+        run: |
+          set -o pipefail
+          {
+            node scripts/submit-showcase.mjs "$GITHUB_EVENT_PATH"
+            pnpm check:showcase --online
+            pnpm check
+            pnpm build
+          } 2>&1 | tee output.txt
+
+      - name: Open the pull request
+        env:
+          SLUG: ${{ steps.project.outputs.slug }}
+          REPOSITORY: ${{ steps.project.outputs.repository }}
+        run: |
+          branch="showcase/$SLUG"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add "src/content/showcase/$SLUG"
+          git commit -m "feat: add $SLUG to the showcase"
+          git push --force origin "$branch"
+          printf 'Adds %s to the showcase, from #%s.\n\nCloses #%s\n' "$REPOSITORY" "$ISSUE" "$ISSUE" > body.md
+          url=$(gh pr create --base dev --head "$branch" --title "feat: add $SLUG to the showcase" --body-file body.md)
+          gh issue comment "$ISSUE" --body "Pull request: $url. It is merged by a maintainer after a look."
+
+      - name: Say what went wrong
+        if: failure()
+        run: |
+          cat > comment.md <<'EOF'
+          The project could not be added automatically:
+
+          ```
+          EOF
+          tail -c 3000 output.txt >> comment.md 2>/dev/null || echo 'No output.' >> comment.md
+          cat >> comment.md <<'EOF'
+          ```
+
+          Edit the issue, then remove and add the label `accepted` again.
+          EOF
+          gh issue comment "$ISSUE" --body-file comment.md
