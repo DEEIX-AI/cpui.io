@@ -9,7 +9,7 @@ const { t } = Astro.locals;
 const chinese = isChinese(Astro.locals.starlightRoute.locale);
 const path = pagePath(Astro.url.pathname);
 const sections = [
-	{ href: '/guides/guide/', label: t('site.nav.docs'), current: path.startsWith('/guides/') },
+	{ href: '/guides/guide/', label: t('site.nav.docs'), current: /^\/(guides|showcase)\//.test(path) },
 	{ href: '/components/', label: t('site.nav.components'), current: path.startsWith('/components/') },
 	{ href: '/icons/', label: t('site.nav.icons'), current: path.startsWith('/icons/') },
 ];

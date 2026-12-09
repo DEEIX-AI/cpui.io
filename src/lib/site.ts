@@ -4,6 +4,12 @@ export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 /** The repository the site documents. */
 export const repository = 'https://github.com/DEEIX-AI/cpui';
 
+/** The two files of the live examples' module, built into `public/live/`. */
+export const liveFiles = {
+	module: `${base}/live/cpui_site.js?v=${__LIVE_VERSION__}`,
+	wasm: `${base}/live/cpui_site_bg.wasm?v=${__LIVE_VERSION__}`,
+};
+
 /** Whether a Starlight locale is the Chinese one. */
 export const isChinese = (locale: string | undefined) => locale === 'zh-cn';
 

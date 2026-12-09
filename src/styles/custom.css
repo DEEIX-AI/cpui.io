@@ -484,3 +484,29 @@ mobile-starlight-toc .dropdown a::after {
 .live-stage.live canvas {
 	opacity: 1;
 }
+/* A ring while the module is on its way, after a moment so that a quick load shows none. */
+.live-stage.loading:not(.live)::after {
+	content: '';
+	position: absolute;
+	top: min(50% - 0.5rem, 8rem);
+	left: calc(50% - 0.5rem);
+	width: 1rem;
+	height: 1rem;
+	border: 2px solid var(--border);
+	border-top-color: var(--muted);
+	border-radius: 50%;
+	opacity: 0;
+	animation:
+		live-spin 0.8s linear infinite,
+		live-wait 0s 0.4s forwards;
+}
+@keyframes live-spin {
+	to {
+		transform: rotate(1turn);
+	}
+}
+@keyframes live-wait {
+	to {
+		opacity: 1;
+	}
+}

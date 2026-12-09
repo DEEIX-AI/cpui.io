@@ -2,11 +2,11 @@
 // The site moves between pages without reloading, so the app outlives each page; the windows of a
 // page are closed when the site leaves it.
 
-import { base } from './site';
+import { liveFiles } from './site';
 
 /** The module that `scripts/web.sh site` builds in the CPUI repository. */
 interface Live {
-	default(): Promise<unknown>;
+	default(files: { module_or_path: Promise<Response> }): Promise<unknown>;
 	start(host: string): void;
 	show(canvas: string, row: number, ink: Float32Array, top: number | undefined, shown: () => void): void;
 	show_gallery(canvas: string, chinese: boolean, shown: () => void, resized: (height: number) => void): void;
@@ -36,12 +36,17 @@ const open = new Set<string>();
 
 if (new URLSearchParams(location.search).has('frames')) globalThis.cpuiFrames = [];
 
-/** Loads the module and starts the app, the first time an example comes into view. */
+/** Loads the module and starts the app, once for the visit. */
 function load(): Promise<Live> {
-	// A full URL: the dev server refuses to serve a path inside `public` as a module.
-	const url = new URL(`${base}/live/cpui_site.js`, location.origin).href;
-	live ??= import(/* @vite-ignore */ url).then(async (module: Live) => {
-		const wasm = await module.default();
+	if (live) return live;
+	// Both files at once. A full URL: the dev server refuses to serve a path inside `public` as a
+	// module.
+	const url = new URL(liveFiles.module, location.origin).href;
+	const binary = fetch(liveFiles.wasm);
+	// Reported by the module's own start, which may never come if its script fails.
+	binary.catch(() => {});
+	live = import(/* @vite-ignore */ url).then(async (module: Live) => {
+		const wasm = await module.default({ module_or_path: binary });
 		module.set_dark(dark());
 		new MutationObserver(() => module.set_dark(dark())).observe(document.documentElement, {
 			attributes: true,
@@ -55,7 +60,21 @@ function load(): Promise<Live> {
 		module.start(host.id);
 		return module;
 	});
+	// A failed download must not stop every later example: the next one tries again.
+	live.catch(() => (live = undefined));
 	return live;
+}
+
+/** The module for `stage`, or nothing if the site has left its page while it loaded. */
+async function loadFor(stage: HTMLElement): Promise<Live | undefined> {
+	stage.classList.add('loading');
+	try {
+		const module = await load();
+		return stage.isConnected ? module : undefined;
+	} catch (error) {
+		stage.classList.remove('loading');
+		throw error;
+	}
 }
 
 /** Adds a canvas to `stage` and returns its id. Unless `scrolls`, the wheel scrolls the page. */
@@ -81,8 +100,8 @@ const reveal = (stage: HTMLElement) => () => requestAnimationFrame(() => stage.c
 
 /** Shows catalog row `row` in `stage`; `ink` and `top` are passed to the module's `show`. */
 export async function showRow(stage: HTMLElement, row: number, ink: Float32Array, top?: number) {
-	const module = await load();
-	module.show(addCanvas(stage, 'scrolls' in stage.dataset), row, ink, top, reveal(stage));
+	const module = await loadFor(stage);
+	module?.show(addCanvas(stage, 'scrolls' in stage.dataset), row, ink, top, reveal(stage));
 }
 
 /**
@@ -91,7 +110,8 @@ export async function showRow(stage: HTMLElement, row: number, ink: Float32Array
  * so it keeps the wheel.
  */
 export async function showView(stage: HTMLElement, view: 'gallery' | 'icons', chinese: boolean, category?: string) {
-	const module = await load();
+	const module = await loadFor(stage);
+	if (!module) return;
 	const resized = (height: number) => (stage.style.height = `${height}px`);
 	if (view === 'icons') {
 		const canvas = addCanvas(stage, category === undefined);
@@ -103,6 +123,9 @@ export async function showView(stage: HTMLElement, view: 'gallery' | 'icons', ch
 
 /** Whether the browser can run the live examples. */
 export const supported = () => typeof WebAssembly === 'object' && 'IntersectionObserver' in window;
+
+// A page with examples starts loading as soon as it is parsed, without waiting for its load event.
+if (supported() && document.querySelector('.live-stage')) load().catch(() => {});
 
 // Close the windows of the page the site has left.
 document.addEventListener('astro:after-swap', () => {

@@ -1,0 +1,135 @@
+---
+// The projects of `src/data/showcase.json` as cards, applications first. Their images are in
+// `public/showcase/`.
+import projects from '../data/showcase.json';
+import { isChinese } from '../lib/site';
+
+const chinese = isChinese(Astro.locals.starlightRoute.locale);
+const groups = [
+	{ kind: 'application', name: chinese ? '应用' : 'Applications' },
+	{ kind: 'library', name: chinese ? '库' : 'Libraries' },
+].map((group) => ({ ...group, members: projects.filter((p) => p.kind === group.kind) }));
+const image = (file: string) => `/showcase/${file}`;
+---
+
+<div class="not-content">
+	{groups.map(({ kind, name, members }) => (
+		<section>
+			<h2>{name}</h2>
+			<ul class={kind}>
+				{members.map((p) => (
+					<li>
+						<a href={`https://github.com/${p.repository}`}>
+							{p.screenshot && (
+								<div class="shot">
+									<img class={p.darkScreenshot && 'light'} src={image(p.screenshot)} alt="" loading="lazy" />
+									{p.darkScreenshot && <img class="dark" src={image(p.darkScreenshot)} alt="" loading="lazy" />}
+								</div>
+							)}
+							<div class="text">
+								<div class="title">
+									{p.icon && <img src={image(p.icon)} alt="" width="32" height="32" />}
+									<div>
+										<h3>{p.name}</h3>
+										<span>{p.repository.split('/')[0]}</span>
+									</div>
+								</div>
+								<p>{chinese ? p.zh : p.en}</p>
+							</div>
+						</a>
+					</li>
+				))}
+			</ul>
+		</section>
+	))}
+</div>
+
+<style>
+	section {
+		margin-top: 2rem;
+	}
+	h2 {
+		margin: 0;
+		font-size: var(--sl-text-sm);
+		font-weight: 500;
+		color: var(--muted);
+	}
+	ul {
+		display: grid;
+		gap: 1rem;
+		margin: 0.75rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	ul.application {
+		grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+	}
+	ul.library {
+		grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr));
+	}
+	a {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		overflow: hidden;
+		border: 1px solid var(--border);
+		border-radius: 0.625rem;
+		color: var(--body);
+		text-decoration: none;
+	}
+	a:hover {
+		border-color: var(--sl-color-gray-4);
+	}
+	.shot {
+		aspect-ratio: 3 / 2;
+		border-bottom: 1px solid var(--border);
+		background: var(--subtle);
+	}
+	.shot img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: top left;
+	}
+	.shot img.dark,
+	:global([data-theme='dark']) .shot img.light {
+		display: none;
+	}
+	:global([data-theme='dark']) .shot img.dark {
+		display: block;
+	}
+	.text {
+		padding: 0.875rem 1rem 1rem;
+	}
+	.title {
+		display: flex;
+		align-items: center;
+		gap: 0.625rem;
+	}
+	.title img {
+		flex: none;
+		width: 2rem;
+		height: 2rem;
+	}
+	h3 {
+		margin: 0;
+		font-size: 0.9375rem;
+		font-weight: 600;
+		line-height: 1.35;
+		letter-spacing: -0.01em;
+		color: var(--foreground);
+	}
+	span {
+		display: block;
+		font-size: var(--sl-text-xs);
+		line-height: 1.4;
+		color: var(--muted);
+	}
+	p {
+		margin: 0.625rem 0 0;
+		font-size: var(--sl-text-sm);
+		line-height: 1.65;
+		color: var(--muted);
+	}
+</style>

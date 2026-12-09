@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import starlight from '@astrojs/starlight';
 
@@ -15,11 +16,18 @@ const zh = JSON.parse(readFileSync(new URL('./src/data/zh.json', import.meta.url
 
 const repository = 'https://github.com/DEEIX-AI/cpui';
 
+// Names the live module's URLs, so that browsers can keep a copy for good (`public/_headers`).
+const live = createHash('sha256');
+for (const file of ['cpui_site.js', 'cpui_site_bg.wasm']) {
+	live.update(readFileSync(new URL(`./public/live/${file}`, import.meta.url)));
+}
+
 /** @param {string} en @param {string} zh @param {string} slug */
 const page = (en, zh, slug) => ({ label: en, translations: { 'zh-CN': zh }, slug });
 
 export default defineConfig({
 	site: 'https://cpui.io',
+	vite: { define: { __LIVE_VERSION__: JSON.stringify(live.digest('hex').slice(0, 12)) } },
 	// Pages of renamed components, kept for links to them.
 	redirects: {
 		'/components/custom': '/components/custom-area/',
@@ -100,6 +108,7 @@ export default defineConfig({
 						page('Performance', '性能', 'guides/performance'),
 						page('Roadmap', '路线图', 'guides/roadmap'),
 						page('Versioning', '版本策略', 'guides/versioning'),
+						page('Showcase', '项目展示', 'showcase'),
 					],
 				},
 				{
