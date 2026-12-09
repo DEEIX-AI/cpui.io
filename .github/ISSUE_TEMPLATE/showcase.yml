@@ -1,0 +1,81 @@
+name: Add a project to the showcase
+description: Suggest an application or library built with CPUI.
+title: 'Showcase: '
+labels: ['showcase']
+body:
+  - type: input
+    id: repository
+    attributes:
+      label: Repository / 仓库
+      placeholder: https://github.com/owner/name
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name / 项目名
+      placeholder: How the project is called.
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Author / 作者
+      placeholder: The person or team to credit.
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type / 类型
+      options:
+        - Application
+        - Library
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category / 分类
+      description: What the application is for.
+      options:
+        - Developer Tools
+        - Productivity
+        - Utilities
+        - Graphics & Design
+        - Business
+        - Education
+        - Finance
+        - Lifestyle
+        - Music
+        - Reference
+        - Social Networking
+    validations:
+      required: true
+  - type: input
+    id: summary
+    attributes:
+      label: One sentence / 一句话介绍
+      description: 'In English, ending with a full stop, as in "A local-first Markdown writing app."'
+      placeholder: A ... that/for ...
+    validations:
+      required: true
+  - type: input
+    id: summary-zh
+    attributes:
+      label: 中文介绍（可选）
+      description: 以句号（。）结尾。
+  - type: textarea
+    id: cover
+    attributes:
+      label: Cover / 封面
+      description: An application needs a screenshot, best 1600x900 and at least 800 px wide. Drag it here. A library needs none. 应用需要一张截图，最好 1600x900，宽度不小于 800 px，直接拖到这里。
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirm / 确认
+      options:
+        - label: The project uses CPUI and its repository is public. 项目使用 CPUI，仓库是公开的。
+          required: true
+        - label: I am its author, or have the author's permission to show it and its screenshot. 我是作者，或已得到作者同意展示项目及截图。
+          required: true

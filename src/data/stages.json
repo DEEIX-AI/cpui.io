@@ -1,0 +1,18 @@
+{
+	"anchored": ["color_picker", "date_picker", "popover", "dropdown_menu", "menu_bar"],
+	"centered": [
+		"select",
+		"combobox",
+		"dialog",
+		"alert_dialog",
+		"sheet",
+		"drawer",
+		"toast",
+		"context_menu",
+		"hover_card"
+	],
+	"scrolls": ["list", "table", "scroll"],
+	"compact": {
+		"popover": ["Popover: click outside or press Esc to close", "Alignment", "Side"]
+	}
+}

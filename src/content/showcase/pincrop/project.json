@@ -1,0 +1,13 @@
+{
+	"name": "PinCrop",
+	"repository": "Quorafind/PinCrop",
+	"author": "Quorafind",
+	"license": "MIT",
+	"kind": "application",
+	"category": "utilities",
+	"description": {
+		"en": "A Windows tool for picture-in-picture windows and multi-region crops.",
+		"zh": "用于画中画窗口和多区域裁切的 Windows 工具。"
+	},
+	"cover": "./cover.webp"
+}

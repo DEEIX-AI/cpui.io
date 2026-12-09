@@ -1,0 +1,13 @@
+{
+	"developer-tools": { "en": "Developer Tools", "zh": "开发者工具" },
+	"productivity": { "en": "Productivity", "zh": "效率" },
+	"utilities": { "en": "Utilities", "zh": "工具" },
+	"graphics-design": { "en": "Graphics & Design", "zh": "图形及设计" },
+	"business": { "en": "Business", "zh": "商务" },
+	"education": { "en": "Education", "zh": "教育" },
+	"finance": { "en": "Finance", "zh": "财务" },
+	"lifestyle": { "en": "Lifestyle", "zh": "生活" },
+	"music": { "en": "Music", "zh": "音乐" },
+	"reference": { "en": "Reference", "zh": "参考" },
+	"social-networking": { "en": "Social Networking", "zh": "社交" }
+}

@@ -1,0 +1,16 @@
+{
+	"name": "Winc",
+	"repository": "DEEIX-AI/Winc",
+	"author": "DEEIX-AI",
+	"license": "GPL-3.0",
+	"kind": "application",
+	"category": "developer-tools",
+	"official": true,
+	"order": 1,
+	"description": {
+		"en": "A desktop editor that starts in a tenth of a second and stays responsive with large files.",
+		"zh": "启动仅需十分之一秒、打开大文件仍保持流畅的桌面编辑器。"
+	},
+	"cover": "./cover.webp",
+	"icon": "./icon.webp"
+}

@@ -1,0 +1,19 @@
+{
+	"site.nav.label": "站点",
+	"site.nav.docs": "文档",
+	"site.nav.showcase": "项目",
+	"site.nav.components": "组件",
+	"site.nav.icons": "图标",
+	"site.language.short": "EN",
+	"site.language.name": "English",
+	"site.theme.toggle": "切换主题",
+	"site.hero.release": "最新版本",
+	"site.gallery.label": "CPUI 的组件一览，正在本页中运行",
+	"site.icons.label": "CPUI 的内置图标，正在本页中运行",
+	"site.icons.browse": "浏览全部图标",
+	"site.component.basic": "基本用法",
+	"site.component.reference": "接口",
+	"site.component.setting": "设置",
+	"site.component.description": "说明",
+	"site.component.shared": "所有组件共有的设置和结果"
+}

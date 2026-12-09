@@ -1,0 +1,59 @@
+---
+// A CPUI view running in a canvas: the gallery on the landing page, or the icon browser on the
+// icons pages, showing every icon or one category.
+import { isChinese } from '../lib/site';
+
+interface Props {
+	view: 'gallery' | 'icons';
+	/** For the icon browser: the category to show alone, as `IconCategory` names it. */
+	category?: string;
+}
+
+const { view, category } = Astro.props;
+const chinese = isChinese(Astro.locals.starlightRoute.locale);
+const label = Astro.locals.t(view === 'gallery' ? 'site.gallery.label' : 'site.icons.label');
+---
+
+<div
+	class:list={['not-content', 'live-stage', 'live-view', view, { category }]}
+	data-view={view}
+	data-category={category}
+	data-chinese={chinese ? '' : undefined}
+	data-label={label}
+></div>
+
+<script>
+	import { showView, supported } from '../lib/live';
+
+	// Runs on every page the site navigates to, not only the first.
+	document.addEventListener('astro:page-load', () => {
+		const stage = document.querySelector<HTMLElement>('.live-view');
+		if (!stage || !supported()) return;
+		const view = stage.dataset.view === 'icons' ? 'icons' : 'gallery';
+		showView(stage, view, 'chinese' in stage.dataset, stage.dataset.category).catch((error) =>
+			console.warn(`cpui: ${view} failed`, error),
+		);
+	});
+</script>
+
+<style>
+	/* Frameless. It keeps 6px around it for focus rings, which the negative margin gives back so
+	   that its content lines up with the text. The gallery and a single icon category grow to the
+	   height they report, from an initial estimate; the full icon browser has a fixed height and
+	   scrolls. */
+	.live-view {
+		width: calc(100% + 12px);
+		margin: -6px;
+		overflow: hidden;
+	}
+	.gallery {
+		height: 90rem;
+	}
+	.icons {
+		height: min(80vh, 48rem);
+		margin-top: calc(1.5rem - 6px);
+	}
+	.icons.category {
+		height: 32rem;
+	}
+</style>

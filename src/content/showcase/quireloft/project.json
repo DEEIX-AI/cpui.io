@@ -1,0 +1,14 @@
+{
+	"name": "Quireloft",
+	"repository": "Autsunset/Quireloft",
+	"author": "Autsunset",
+	"license": "GPL-3.0",
+	"kind": "application",
+	"category": "productivity",
+	"description": {
+		"en": "A document workspace for reading, comparing and lightly editing PDF, Office, CAD, image and text files.",
+		"zh": "用于阅读、对比和轻量编辑 PDF、Office、CAD、图片与文本文件的文档工作区。"
+	},
+	"cover": "./cover.webp",
+	"icon": "./icon.webp"
+}

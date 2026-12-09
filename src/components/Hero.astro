@@ -1,0 +1,107 @@
+---
+// The opening of a page: on the landing page the release, what CPUI is, and where to start.
+import { LinkButton } from '@astrojs/starlight/components';
+import { isChinese, localized, pagePath } from '../lib/site';
+
+const { data } = Astro.locals.starlightRoute.entry;
+const { title = data.title, tagline, actions = [] } = data.hero ?? {};
+const chinese = isChinese(Astro.locals.starlightRoute.locale);
+const roadmap = localized('/guides/roadmap/', chinese);
+// The release is announced on the landing page only.
+const landing = pagePath(Astro.url.pathname) === '/';
+---
+
+<div class="hero">
+	{landing && (
+		<a class="release" href={roadmap}>
+			<span>v0.2.0</span>
+			{Astro.locals.t('site.hero.release')}
+			<svg viewBox="0 0 16 16" aria-hidden="true">
+				<path d="M6 4l4 4-4 4" />
+			</svg>
+		</a>
+	)}
+	<h1 id="_top" data-page-title set:html={title} />
+	{tagline && <p class="tagline" set:html={tagline} />}
+	{actions.length > 0 && (
+		<div class="actions">
+			{actions.map(({ icon, link: href, text, variant }) => (
+				<LinkButton {href} {variant} icon={icon?.name}>
+					{text}
+				</LinkButton>
+			))}
+		</div>
+	)}
+</div>
+
+<style>
+	.hero {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1.25rem;
+		padding-block: clamp(2rem, 6vw, 4.5rem) clamp(2.5rem, 5vw, 3.5rem);
+		text-align: center;
+	}
+	.release {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		height: 1.75rem;
+		padding: 0 0.625rem 0 0.25rem;
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		color: var(--muted);
+		font-size: var(--sl-text-xs);
+		text-decoration: none;
+		transition:
+			border-color 0.12s,
+			color 0.12s;
+	}
+	.release:hover {
+		border-color: var(--muted);
+		color: var(--foreground);
+	}
+	.release span {
+		padding: 0.125rem 0.5rem;
+		border-radius: 999px;
+		background: var(--hover);
+		color: var(--foreground);
+		font-family: var(--sl-font-mono);
+		font-weight: 500;
+	}
+	.release svg {
+		width: 0.75rem;
+		height: 0.75rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.5;
+	}
+	.hero h1#_top {
+		margin: 0;
+		font-size: clamp(2rem, 5.5vw, 3.5rem);
+		font-weight: 600;
+		letter-spacing: -0.035em;
+		line-height: 1.08;
+		color: var(--foreground);
+	}
+	/* The title breaks between its two halves. */
+	h1 :global(span) {
+		display: inline-block;
+	}
+	.tagline {
+		max-width: 34rem;
+		margin: 0;
+		font-size: 1.0625rem;
+		line-height: 1.65;
+		color: var(--muted);
+		text-wrap: balance;
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.5rem;
+		margin-top: 0.5rem;
+	}
+</style>

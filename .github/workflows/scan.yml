@@ -1,0 +1,40 @@
+# Once a week, lists the repositories with the `cpui` topic that the showcase does not show in an
+# issue for the maintainers: candidates to look at, never entries added automatically.
+name: Showcase scan
+
+on:
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - name: List the candidates
+        run: node scripts/scan-showcase.mjs > candidates.md
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Update the issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          title="Showcase candidates"
+          number=$(gh issue list --state open --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -n 1)
+          if grep -q '^- \[ \]' candidates.md; then
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body-file candidates.md
+            else
+              gh issue create --title "$title" --body-file candidates.md
+            fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --comment "No candidates left."
+          fi

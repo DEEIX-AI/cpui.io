@@ -1,0 +1,48 @@
+---
+// Starlight's head, the choice of language, and moving between pages without loading them, so the
+// sidebar stays as it is.
+import Default from '@astrojs/starlight/components/Head.astro';
+import { ClientRouter } from 'astro:transitions';
+---
+
+<Default />
+<script is:inline>
+	// A browser that prefers Chinese is shown the Chinese page, unless the visitor has chosen a
+	// language with one of the site's switches.
+	(() => {
+		const key = 'cpui-language';
+		const choose = (language) => {
+			try {
+				localStorage.setItem(key, language);
+			} catch {}
+		};
+		let chosen;
+		try {
+			chosen = localStorage.getItem(key);
+		} catch {}
+		const chinese = chosen ? chosen === 'zh-CN' : /^zh\b/i.test(navigator.languages?.[0] ?? navigator.language);
+		// Only where the page names itself in Chinese, which the page for unknown paths does not.
+		const there = '/zh-cn' + location.pathname;
+		const alternate = document.querySelector('link[rel="alternate"][hreflang="zh-CN"]');
+		if (chinese && alternate && new URL(alternate.href).pathname === there) {
+			location.replace(there + location.search + location.hash);
+		}
+		document.addEventListener('click', (event) => {
+			const link = event.target.closest?.('a[hreflang]');
+			if (link) choose(link.hreflang);
+		});
+		document.addEventListener('change', (event) => {
+			if (event.target.closest?.('starlight-lang-select')) {
+				choose(event.target.value.startsWith('/zh-cn') ? 'zh-CN' : 'en');
+			}
+		});
+	})();
+</script>
+<ClientRouter />
+<script is:inline>
+	// A page arrives without the theme, which a script sets as the first page loads: carry it over.
+	document.addEventListener('astro:before-swap', (event) => {
+		const theme = document.documentElement.dataset.theme;
+		if (theme) event.newDocument.documentElement.dataset.theme = theme;
+	});
+</script>

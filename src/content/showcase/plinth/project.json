@@ -1,0 +1,15 @@
+{
+	"name": "Plinth",
+	"repository": "DEEIX-AI/plinth",
+	"author": "DEEIX-AI",
+	"license": "Apache-2.0",
+	"kind": "application",
+	"category": "productivity",
+	"official": true,
+	"description": {
+		"en": "A local-first Markdown writing app.",
+		"zh": "本地优先的 Markdown 写作应用。"
+	},
+	"cover": "./cover.webp",
+	"icon": "./icon.webp"
+}

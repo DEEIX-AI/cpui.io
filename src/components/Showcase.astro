@@ -1,0 +1,110 @@
+---
+// The projects of `src/content/showcase/` on a page of their own, three cards across. While there
+// are few, they are one grid: the official ones first, each card naming its category above its
+// name. Past `grouped`, a grid of that kind would be long to look through, and the page gives the
+// official ones a section and every other project one under its category, in the order of
+// `showcase-categories.json`. Within a grid, those with an `order` come first by it, then applications before libraries, then by name.
+// What the page's file puts inside this component follows the projects.
+import { getCollection } from 'astro:content';
+import categories from '../data/showcase-categories.json';
+import { isChinese } from '../lib/site';
+import ShowcaseCard from './ShowcaseCard.astro';
+
+const grouped = 12;
+const chinese = isChinese(Astro.locals.starlightRoute.locale);
+const official = chinese ? '官方' : 'Official';
+const rank = (kind: string) => (kind === 'library' ? 1 : 0);
+const projects = (await getCollection('showcase'))
+	.map((entry) => entry.data)
+	.sort(
+		(a, b) =>
+			(a.order ?? Infinity) - (b.order ?? Infinity) ||
+			rank(a.kind) - rank(b.kind) ||
+			a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }),
+	);
+const category = (p: (typeof projects)[number]) => categories[p.category][chinese ? 'zh' : 'en'];
+const sections =
+	projects.length > grouped
+		? [
+				{ key: 'official', name: official, projects: projects.filter((p) => p.official) },
+				...Object.entries(categories).map(([key, names]) => ({
+					key,
+					name: names[chinese ? 'zh' : 'en'],
+					projects: projects.filter((p) => !p.official && p.category === key),
+				})),
+			].filter((section) => section.projects.length > 0)
+		: [
+				{
+					key: 'all',
+					name: '',
+					projects: [...projects.filter((p) => p.official), ...projects.filter((p) => !p.official)],
+				},
+			];
+const label = (p: (typeof projects)[number]) =>
+	projects.length > grouped ? undefined : p.official ? `${official} · ${category(p)}` : category(p);
+---
+
+<div class="showcase not-content">
+	{sections.map((section, row) => (
+		<section id={section.key}>
+			{section.name && <h2>{section.name}</h2>}
+			<ul>
+				{section.projects.map((p, column) => (
+					<li>
+						<ShowcaseCard
+							project={p}
+							{chinese}
+							label={label(p)}
+							eager={row === 0 && column < 3}
+							level={section.name ? 3 : 2}
+						/>
+					</li>
+				))}
+			</ul>
+		</section>
+	))}
+</div>
+<section class="join">
+	<slot />
+</section>
+
+<style>
+	/* The page has no sidebar and takes more than a column of text. */
+	:global(:root:has(.showcase)) {
+		--sl-content-width: 72rem;
+	}
+	.showcase section {
+		margin-top: 4rem;
+		scroll-margin-top: calc(var(--sl-nav-height) + 1rem);
+	}
+	h2 {
+		margin: 0 0 1.5rem;
+		font-size: 1.0625rem;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		color: var(--foreground);
+	}
+	ul {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 3rem 1.5rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	@media (max-width: 60rem) {
+		ul {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (max-width: 36rem) {
+		ul {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+	/* How to add a project, as the page's file writes it, in a column of text. */
+	.join {
+		max-width: 36rem;
+		margin: 7rem auto 2rem;
+	}
+</style>

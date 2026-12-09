@@ -1,0 +1,84 @@
+---
+title: CPUI
+description: A native UI framework for Rust desktop apps, rendered on the CPU, with no GPU needed and a small footprint.
+template: splash
+hero:
+  title: '<span>Native desktop apps in Rust,</span> <span>drawn on the CPU</span>'
+  tagline: An immediate-mode UI framework that needs no GPU. A window uses about 27 MB of memory, and a small app is a 2 MB executable.
+  actions:
+    - text: Get started
+      link: /guides/guide/
+      icon: right-arrow
+    - text: Components
+      link: /components/
+      variant: minimal
+---
+
+import LiveView from '../../components/LiveView.astro';
+
+<LiveView view="gallery" />
+
+<p class="caption">Above is CPUI running live, not a screenshot. Click and type to try it.</p>
+
+<div class="features not-content">
+	<div>
+		<p class="title">Native</p>
+		<p>Compiled to machine code, with no browser inside. Windows, input methods, the clipboard, file dialogs and screen readers use the system's own interfaces.</p>
+	</div>
+	<div>
+		<p class="title">Lightweight</p>
+		<p>A window uses 27 MB of memory. A small app is a 2 MB executable and starts within 0.1 seconds on macOS.</p>
+	</div>
+	<div>
+		<p class="title">Efficient</p>
+		<p>Nothing is redrawn while the interface is unchanged. A full frame takes about 0.1 ms; scrolling a 100,000-row list takes about 0.2 ms per frame.</p>
+	</div>
+	<div>
+		<p class="title">Concise</p>
+		<p>The interface is a function that describes the current content. Data stays in the application's own struct, with no state to synchronize.</p>
+	</div>
+	<div>
+		<p class="title">Multilingual text</p>
+		<p>Chinese, Japanese, Korean, Arabic, Hebrew and Thai are displayed correctly, with input methods, text selection, and copy and paste.</p>
+	</div>
+	<div>
+		<p class="title">40+ widgets</p>
+		<p>Tables, trees, long lists, selects, date pickers, dialogs, menus and more, ready to use.</p>
+	</div>
+</div>
+
+## A first window
+
+```rust
+use cpui::{App, Options, Ui};
+
+#[derive(Default)]
+struct Counter {
+    count: u32,
+    name: String,
+}
+
+impl App for Counter {
+    fn ui(&mut self, ui: &mut Ui<'_>) {
+        ui.column().p(24).gap(12).children(|ui| {
+            ui.heading(format_args!("Clicked {} times", self.count));
+            if ui.button("Click").primary().clicked() {
+                self.count += 1;
+            }
+            ui.text_input(&mut self.name).placeholder("Name");
+            ui.progress((f64::from(self.count) / 10.0).min(1.0)).w(200);
+        });
+    }
+}
+
+fn main() -> Result<(), cpui::Error> {
+    cpui::run(Options::default(), Counter::default())
+}
+```
+
+Add CPUI to your project, then read the [guide](/guides/guide/):
+
+```toml
+[dependencies]
+cpui = "0.2.0"
+```

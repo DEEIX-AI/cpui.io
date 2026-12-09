@@ -1,0 +1,7 @@
+# The live module is asked for by a hash of its contents, so a browser's copy never goes stale.
+/live/cpui_site*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Astro names what it builds by its contents.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
