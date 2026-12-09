@@ -12,6 +12,8 @@ import { coverAddress, folderName, isGitHubAddress, readForm, repositoryOf } fro
 
 const categories = JSON.parse(readFileSync(new URL('../src/data/showcase-categories.json', import.meta.url), 'utf8'));
 
+const MAX_COVER = 10 * 1024 * 1024;
+
 class Problem extends Error {}
 const fail = (message) => {
 	throw new Problem(message);
@@ -25,9 +27,11 @@ async function cover(text) {
 	const response = await fetch(address, { headers: { 'user-agent': 'cpui-site' }, redirect: 'follow' });
 	if (!response.ok) fail(`The cover could not be downloaded (${response.status}).`);
 	if (!isGitHubAddress(response.url)) fail('The cover was served from outside GitHub.');
-	if (!response.headers.get('content-type')?.startsWith('image/')) fail('The cover is not an image.');
+	if (!/^image\/(png|jpeg|webp)$/.test(response.headers.get('content-type') ?? ''))
+		fail('The cover must be a PNG, JPEG or WebP image.');
+	if (Number(response.headers.get('content-length')) > MAX_COVER) fail('The cover is over 10 MB.');
 	const image = Buffer.from(await response.arrayBuffer());
-	if (image.length > 10 * 1024 * 1024) fail('The cover is over 10 MB.');
+	if (image.length > MAX_COVER) fail('The cover is over 10 MB.');
 	return sharp(image).resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer();
 }
 

@@ -13,6 +13,8 @@ const strings = z
 		'site.nav.showcase': z.string(),
 		'site.nav.components': z.string(),
 		'site.nav.icons': z.string(),
+		'site.showcase.official': z.string(),
+		'site.showcase.external': z.string(),
 		'site.language.short': z.string(),
 		'site.language.name': z.string(),
 		'site.theme.toggle': z.string(),
