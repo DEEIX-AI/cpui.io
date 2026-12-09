@@ -13,3 +13,7 @@ src/content/docs/icons/
 src/content/docs/zh-cn/icons/
 src/data/icon-categories.json
 .wrangler/
+# Local credentials and environment.
+.env
+.env.*
+.dev.vars*

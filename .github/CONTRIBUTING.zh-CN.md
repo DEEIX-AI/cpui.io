@@ -69,7 +69,7 @@ pnpm check          # 类型、格式和项目展示
 pnpm build
 ```
 
-哪些部分是生成的、怎么重新生成，见 [`README.md`](../README.md)。
+哪些部分是生成的、怎么重新生成，见 [`README.zh-CN.md`](../README.zh-CN.md)。
 
 PR 提交到 `dev`，标题用 `type: subject` 的格式，如 `feat: show the projects of one author together`，历史保持整洁。
 
