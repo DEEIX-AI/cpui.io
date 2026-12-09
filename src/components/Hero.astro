@@ -1,21 +1,26 @@
 ---
-// The landing page's opening: the release, what CPUI is, and where to start.
+// The opening of a page: on the landing page the release, what CPUI is, and where to start.
 import { LinkButton } from '@astrojs/starlight/components';
-import { isChinese, localized } from '../lib/site';
+import { isChinese, localized, pagePath } from '../lib/site';
 
 const { data } = Astro.locals.starlightRoute.entry;
 const { title = data.title, tagline, actions = [] } = data.hero ?? {};
-const roadmap = localized('/guides/roadmap/', isChinese(Astro.locals.starlightRoute.locale));
+const chinese = isChinese(Astro.locals.starlightRoute.locale);
+const roadmap = localized('/guides/roadmap/', chinese);
+// The release is announced on the landing page only.
+const landing = pagePath(Astro.url.pathname) === '/';
 ---
 
 <div class="hero">
-	<a class="release" href={roadmap}>
-		<span>v0.2.0</span>
-		{Astro.locals.t('site.hero.release')}
-		<svg viewBox="0 0 16 16" aria-hidden="true">
-			<path d="M6 4l4 4-4 4" />
-		</svg>
-	</a>
+	{landing && (
+		<a class="release" href={roadmap}>
+			<span>v0.2.0</span>
+			{Astro.locals.t('site.hero.release')}
+			<svg viewBox="0 0 16 16" aria-hidden="true">
+				<path d="M6 4l4 4-4 4" />
+			</svg>
+		</a>
+	)}
 	<h1 id="_top" data-page-title set:html={title} />
 	{tagline && <p class="tagline" set:html={tagline} />}
 	{actions.length > 0 && (

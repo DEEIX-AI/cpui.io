@@ -78,7 +78,14 @@ if (online) {
 		else if (response.status === 403 || response.status === 429)
 			console.warn(`rate limited: ${slug} not checked online`);
 		else if (!response.ok) problem(slug, `GitHub answered ${response.status} for ${project.repository}`);
-		else if ((await response.json()).archived) problem(slug, `${project.repository} is archived`);
+		else {
+			const repository = await response.json();
+			if (repository.archived) problem(slug, `${project.repository} is archived`);
+			// GitHub says `NOASSERTION` or nothing when it cannot tell, and then the data stands.
+			const license = repository.license?.spdx_id;
+			if (license && license !== 'NOASSERTION' && license !== project.license)
+				problem(slug, `license is "${project.license}", GitHub shows "${license}"`);
+		}
 	}
 }
 

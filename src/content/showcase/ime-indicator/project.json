@@ -2,10 +2,12 @@
 	"name": "IME-Indicator",
 	"repository": "HaujetZhao/IME-Indicator",
 	"author": "HaujetZhao",
+	"license": "MIT",
 	"kind": "application",
+	"categories": ["utilities"],
 	"description": {
-		"en": "A dot by the caret that shows the input method and Caps Lock state on Windows.",
-		"zh": "Windows 上在光标旁用小圆点显示输入法和大写锁定状态。"
+		"en": "A Windows indicator that shows the input method and Caps Lock state as a dot beside the caret.",
+		"zh": "在光标旁以小圆点显示输入法和大写锁定状态的 Windows 指示器。"
 	},
 	"cover": "./cover.webp",
 	"icon": "./icon.webp"

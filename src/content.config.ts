@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import categories from './data/showcase-categories.json';
 import { docsLoader, i18nLoader } from '@astrojs/starlight/loaders';
 import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
 
@@ -40,13 +41,23 @@ const showcase = defineCollection({
 				/** `owner/name` on GitHub. */
 				repository: z.string().regex(/^[\w.-]+\/[\w.-]+$/, 'Use owner/name, as on GitHub'),
 				author: z.string().min(1).max(40),
+				/** The SPDX identifier GitHub shows for the repository, such as `MIT` or `GPL-3.0`. */
+				license: z.string().min(2).max(40),
 				kind: z.enum(['application', 'library']),
-				/** Ours, to show first. */
-				featured: z.boolean().default(false),
+				/** One or two keys of `src/data/showcase-categories.json`; the first is the main one. */
+				categories: z
+					.array(z.enum(Object.keys(categories) as [keyof typeof categories, ...(keyof typeof categories)[]]))
+					.min(1)
+					.max(2)
+					.refine((list) => new Set(list).size === list.length, 'Name each category once'),
+				/** Made by DEEIX AI: shown in a section of its own, first. */
+				official: z.boolean().default(false),
+				/** Where it stands among the others of its grid, the lowest first; those without one follow by name. */
+				order: z.number().int().positive().optional(),
 				description: z.object({
-					en: z.string().min(10).max(140),
+					en: z.string().min(10).max(140).regex(/\.$/, 'End with a full stop'),
 					/** Shown instead of `en` on the Chinese pages, when there is one. */
-					zh: z.string().min(2).max(80).optional(),
+					zh: z.string().min(2).max(80).regex(/。$/, '以句号结尾').optional(),
 				}),
 				/** A screenshot, shown from the top at 16:9. Applications need one. `pnpm check:showcase` checks the sizes. */
 				cover: image().optional(),

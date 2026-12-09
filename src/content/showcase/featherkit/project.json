@@ -2,10 +2,12 @@
 	"name": "FeatherKit",
 	"repository": "Mystic-Stars/FeatherKit",
 	"author": "Mystic-Stars",
+	"license": "GPL-3.0",
 	"kind": "application",
+	"categories": ["developer-tools", "utilities"],
 	"description": {
-		"en": "A lightweight offline toolkit for developers.",
-		"zh": "轻量、离线可用的开发者工具箱。"
+		"en": "An offline toolbox of developer utilities.",
+		"zh": "离线可用的开发者工具箱。"
 	},
 	"cover": "./cover.webp",
 	"coverDark": "./cover-dark.webp",
