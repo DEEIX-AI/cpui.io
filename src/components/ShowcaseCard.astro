@@ -55,9 +55,7 @@ const cover = {
 		</span>
 	</div>
 	<p>{(chinese && p.description.zh) || p.description.en}</p>
-	<small>
-		{p.author} · {p.license}
-	</small>
+	<small>{[p.author, p.license].filter(Boolean).join(' · ')}</small>
 </a>
 
 <style>

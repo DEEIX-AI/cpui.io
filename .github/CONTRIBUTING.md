@@ -8,7 +8,7 @@ This is the source of [cpui.io](https://cpui.io). Everyone taking part is expect
 
 Projects are added from issues only. [Open an issue](https://github.com/DEEIX-AI/cpui.io/issues/new?template=showcase.yml) with the form "Add a project to the showcase"; a maintainer reviews it, and an accepted project is added by an automated pull request. A pull request that adds a project directly is closed.
 
-A project qualifies when it uses CPUI, its repository is public and not archived, and GitHub shows its license. The form asks for:
+A project qualifies when it uses CPUI and its repository is public and not archived. The form asks for:
 
 | Field          | What to write                                                                                                                                                                               |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -59,12 +59,12 @@ Pull requests go into `dev`, with a `type: subject` title such as `feat: show th
 
 **Project files.** Each project is a folder of `src/content/showcase/` with `project.json` and its images, checked by `pnpm check:showcase --online`. The page is one grid while there are up to 12 projects, with the official ones first and each card naming its category; with more, it gives the official ones a section and every other project one under its category.
 
-| Field                   | Meaning                                                                                                                            |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `name`, `author`        | Up to 40 characters each.                                                                                                          |
-| `repository`, `license` | `owner/name` on GitHub, and the SPDX identifier GitHub shows for it; both are checked against GitHub.                              |
-| `kind`, `category`      | `application` or `library`, and a key of `showcase-categories.json`.                                                               |
-| `description.en`, `.zh` | One sentence of 10 to 140 characters (`.zh`: up to 80), ending with "." or "。"; `.zh` is optional and shown on the Chinese pages. |
-| `cover`, `coverDark`    | A screenshot, under 2 MB; `coverDark` is the cover for the dark theme. A library needs neither.                                    |
-| `icon`                  | A square logo, 64 px or more.                                                                                                      |
-| `official`, `order`     | `official` marks what DEEIX AI makes; `order` is a whole number that moves a project forward, the lowest first.                    |
+| Field                   | Meaning                                                                                                                                        |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`, `author`        | Up to 40 characters each.                                                                                                                      |
+| `repository`, `license` | `owner/name` on GitHub, and the SPDX license identifier GitHub shows for it, left out when GitHub shows none; both are checked against GitHub. |
+| `kind`, `category`      | `application` or `library`, and a key of `showcase-categories.json`.                                                                           |
+| `description.en`, `.zh` | One sentence of 10 to 140 characters (`.zh`: up to 80), ending with "." or "。"; `.zh` is optional and shown on the Chinese pages.             |
+| `cover`, `coverDark`    | A screenshot, under 2 MB; `coverDark` is the cover for the dark theme. A library needs neither.                                                |
+| `icon`                  | A square logo, 64 px or more.                                                                                                                  |
+| `official`, `order`     | `official` marks what DEEIX AI makes; `order` is a whole number that moves a project forward, the lowest first.                                |

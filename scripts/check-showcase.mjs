@@ -93,10 +93,14 @@ if (online) {
 		else {
 			const repository = await response.json();
 			if (repository.archived) problem(slug, `${project.repository} is archived`);
-			// GitHub reports `NOASSERTION`, or no license, when it cannot identify one; the declared license stays.
+			// The license is the one GitHub shows; none when GitHub shows none (or `NOASSERTION`).
 			const license = repository.license?.spdx_id;
-			if (license && license !== 'NOASSERTION' && license !== project.license)
-				problem(slug, `license is "${project.license}", GitHub shows "${license}"`);
+			const shown = license && license !== 'NOASSERTION' ? license : undefined;
+			if (shown !== project.license)
+				problem(
+					slug,
+					`license is ${project.license ? `"${project.license}"` : 'missing'}, GitHub shows ${shown ? `"${shown}"` : 'none'}`,
+				);
 		}
 	}
 }

@@ -46,10 +46,8 @@ async function main(eventFile) {
 	if (!answer.ok) fail(`GitHub answered ${answer.status} for ${repository}.`);
 	const repo = await answer.json();
 	if (repo.archived) fail(`${repository} is archived.`);
-	const license = repo.license?.spdx_id;
-	if (!license || license === 'NOASSERTION') {
-		fail(`GitHub shows no license for ${repository}. Add a LICENSE file, so that the card can name it.`);
-	}
+	// The card names the license GitHub shows, and none when GitHub shows none.
+	const license = repo.license?.spdx_id !== 'NOASSERTION' ? repo.license?.spdx_id : undefined;
 
 	const slug = folderName(repo.name);
 	if (!slug) fail(`No folder name can be made from ${repo.name}.`);

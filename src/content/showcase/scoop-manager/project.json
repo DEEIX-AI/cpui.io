@@ -2,7 +2,6 @@
 	"name": "Scoop Manager",
 	"repository": "cyscjl/scoop-manager",
 	"author": "cyscjl",
-	"license": "MIT",
 	"kind": "application",
 	"category": "utilities",
 	"description": {
