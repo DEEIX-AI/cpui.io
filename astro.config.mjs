@@ -1,16 +1,15 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import starlight from '@astrojs/starlight';
 
-// Written by scripts/sync.mjs, which runs before `dev` and `build`.
-const data = new URL('./src/data/components.json', import.meta.url);
+// Written by scripts/sync.mjs, which runs before `dev`, `build` and `check`: without them the
+// sidebar would be empty, so a missing file stops here.
 /** @type {{ slug: string, title: string, group: string }[]} */
-const components = existsSync(data) ? JSON.parse(readFileSync(data, 'utf8')) : [];
-const iconData = new URL('./src/data/icon-categories.json', import.meta.url);
+const components = JSON.parse(readFileSync(new URL('./src/data/components.json', import.meta.url), 'utf8'));
 /** @type {{ slug: string, title: string, zh: string }[]} */
-const iconCategories = existsSync(iconData) ? JSON.parse(readFileSync(iconData, 'utf8')) : [];
+const iconCategories = JSON.parse(readFileSync(new URL('./src/data/icon-categories.json', import.meta.url), 'utf8'));
 /** @type {{ titles: Record<string, string> }} */
 const zh = JSON.parse(readFileSync(new URL('./src/data/zh.json', import.meta.url), 'utf8'));
 

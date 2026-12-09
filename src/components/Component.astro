@@ -4,6 +4,7 @@
 import { Code } from '@astrojs/starlight/components';
 import shared from '../data/shared.json';
 import snippets from '../data/snippets.json';
+import stages from '../data/stages.json';
 import widgets from '../data/widgets.json';
 import { componentHeadings, findComponent, translate } from '../lib/components';
 import { isChinese, localized } from '../lib/site';
@@ -27,17 +28,13 @@ const method = component.method;
 // Widgets that open a popup get a taller stage so that the popup fits in the canvas. Popups too
 // tall to fit below a centered widget are anchored at the top; the rest stay centered, as do
 // dialogs, sheets and toasts, which open in the window, and context menus, which open at the
-// pointer.
-const anchored = ['color_picker', 'date_picker', 'popover', 'dropdown_menu', 'menu_bar'].includes(method);
-const tall =
-	anchored ||
-	['select', 'combobox', 'dialog', 'alert_dialog', 'sheet', 'drawer', 'toast', 'context_menu', 'hover_card'].includes(
-		method,
-	);
-// Popover examples whose popup is a line or two need less room.
-const low = (what: string) => method === 'popover' && what !== 'With a form';
+// pointer. `stages.json` lists them by method.
+const anchored = stages.anchored.includes(method);
+const tall = anchored || stages.centered.includes(method);
+// Examples whose popup is a line or two need less room.
+const low = (what: string) => (stages.compact as Record<string, string[]>)[method]?.includes(what) ?? false;
 // Widgets that scroll keep the wheel; elsewhere it scrolls the page.
-const scrolls = ['list', 'table', 'scroll'].includes(method);
+const scrolls = stages.scrolls.includes(method);
 ---
 
 <div class="not-content intro">

@@ -111,7 +111,9 @@ for (let match; (match = row.exec(catalog));) {
 const widgets = JSON.parse(readFileSync(join(site, 'src/data/widgets.json'), 'utf8'));
 for (const [i, widget] of widgets.entries()) {
 	if (snippets[i]?.api !== widget.api || snippets[i]?.what !== widget.what) {
-		throw new Error(`widgets.json is out of date at "${widget.api}": run the measure_site test`);
+		throw new Error(
+			`widgets.json is out of date at "${widget.api}": run \`cargo run -p cpui-snapshots -- site\` in the CPUI repository`,
+		);
 	}
 }
 writeFileSync(join(site, 'src/data/snippets.json'), JSON.stringify(snippets, null, '\t') + '\n');
@@ -286,6 +288,22 @@ for (const [index, widget] of widgets.entries()) {
 	component.rows.push({ index, what: widget.what });
 }
 writeFileSync(join(site, 'src/data/components.json'), JSON.stringify(components, null, '\t') + '\n');
+
+// `stages.json` names components and examples by hand: a rename in the catalog must not leave a
+// stale entry behind.
+const stages = JSON.parse(readFileSync(join(site, 'src/data/stages.json'), 'utf8'));
+const named = [...stages.anchored, ...stages.centered, ...stages.scrolls, ...Object.keys(stages.compact)];
+for (const method of named) {
+	if (!components.some((c) => c.method === method)) {
+		throw new Error(`stages.json names "${method}", which is not a component of the catalog`);
+	}
+}
+for (const [method, rows] of Object.entries(stages.compact)) {
+	const have = components.find((c) => c.method === method).rows.map((r) => r.what);
+	for (const what of rows) {
+		if (!have.includes(what)) throw new Error(`stages.json: "${method}" has no example "${what}"`);
+	}
+}
 
 // Chinese for the component pages, kept by hand; what is missing stays English.
 const zh = JSON.parse(readFileSync(join(site, 'src/data/zh.json'), 'utf8'));
