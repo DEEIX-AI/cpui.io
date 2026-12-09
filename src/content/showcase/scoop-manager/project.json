@@ -1,0 +1,14 @@
+{
+	"name": "Scoop Manager",
+	"repository": "cyscjl/scoop-manager",
+	"author": "cyscjl",
+	"license": "MIT",
+	"kind": "application",
+	"categories": ["utilities"],
+	"description": {
+		"en": "A native Windows app for installing, updating and cleaning up Scoop packages.",
+		"zh": "用于安装、更新和清理 Scoop 软件包的 Windows 原生应用。"
+	},
+	"cover": "./cover.webp",
+	"icon": "./icon.webp"
+}
