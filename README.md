@@ -18,6 +18,7 @@ Contributions are welcome, most of all projects for the [showcase](https://cpui.
 | `pnpm build`          | Generates the content and builds the site into `dist/`.                                                    |
 | `pnpm preview`        | Serves the built site.                                                                                     |
 | `pnpm check`          | Generates the content, type-checks the TypeScript and Astro files, checks the formatting and the showcase. |
+| `pnpm test`           | Tests the parts of the showcase scripts that need no network.                                              |
 | `pnpm check:showcase` | Checks the files and images of the showcase; `--online` also checks the repositories.                      |
 | `pnpm scan:showcase`  | Lists the repositories with the `cpui` topic that the showcase lacks.                                      |
 | `pnpm format`         | Formats the source with Prettier.                                                                          |

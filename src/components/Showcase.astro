@@ -45,13 +45,13 @@ const label = (p: (typeof projects)[number]) =>
 ---
 
 <div class="showcase not-content">
-	{sections.map((section) => (
+	{sections.map((section, row) => (
 		<section id={section.key}>
 			{section.name && <h2>{section.name}</h2>}
 			<ul>
-				{section.projects.map((p) => (
+				{section.projects.map((p, column) => (
 					<li>
-						<ShowcaseCard project={p} {chinese} label={label(p)} />
+						<ShowcaseCard project={p} {chinese} label={label(p)} eager={row === 0 && column < 3} />
 					</li>
 				))}
 			</ul>

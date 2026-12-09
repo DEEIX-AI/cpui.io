@@ -10,9 +10,11 @@ interface Props {
 	project: CollectionEntry<'showcase'>['data'];
 	chinese: boolean;
 	label?: string;
+	/** Covers in sight when the page opens load at once; the rest wait until they are near. */
+	eager?: boolean;
 }
 
-const { project: p, chinese, label } = Astro.props;
+const { project: p, chinese, label, eager = false } = Astro.props;
 // The covers are cut to the card here, at twice its width for dense screens.
 const cover = {
 	width: 640,
@@ -22,7 +24,7 @@ const cover = {
 	fit: 'cover',
 	position: 'top',
 	alt: '',
-	loading: 'lazy',
+	loading: eager ? 'eager' : 'lazy',
 } satisfies Partial<ComponentProps<typeof Image>>;
 ---
 

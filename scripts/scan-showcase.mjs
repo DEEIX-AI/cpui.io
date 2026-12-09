@@ -3,24 +3,13 @@
 //
 //   pnpm scan:showcase
 
-import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { github, shownRepositories } from './lib/github.mjs';
 
-const root = new URL('../src/content/showcase/', import.meta.url).pathname;
-const shown = new Set(
-	readdirSync(root, { withFileTypes: true })
-		.filter((entry) => entry.isDirectory())
-		.map((entry) => JSON.parse(readFileSync(join(root, entry.name, 'project.json'), 'utf8')).repository.toLowerCase()),
-);
-
-const headers = { 'user-agent': 'cpui-site-scan', accept: 'application/vnd.github+json' };
-if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+const shown = shownRepositories();
 
 const found = [];
 for (let page = 1; ; page++) {
-	const response = await fetch(`https://api.github.com/search/repositories?q=topic:cpui&per_page=100&page=${page}`, {
-		headers,
-	});
+	const response = await github(`search/repositories?q=topic:cpui&per_page=100&page=${page}`);
 	if (!response.ok) throw new Error(`GitHub answered ${response.status}`);
 	const { items } = await response.json();
 	found.push(...items);

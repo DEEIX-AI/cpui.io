@@ -6,8 +6,8 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
+import { github, showcaseDir as root } from './lib/github.mjs';
 
-const root = new URL('../src/content/showcase/', import.meta.url).pathname;
 const online = process.argv.includes('--online');
 const problems = [];
 const problem = (slug, text) => problems.push(`${slug}: ${text}`);
@@ -70,10 +70,8 @@ for (const { slug, dir, project } of projects) {
 }
 
 if (online) {
-	const headers = { 'user-agent': 'cpui-site-check', accept: 'application/vnd.github+json' };
-	if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 	for (const { slug, project } of projects) {
-		const response = await fetch(`https://api.github.com/repos/${project.repository}`, { headers });
+		const response = await github(`repos/${project.repository}`);
 		if (response.status === 404) problem(slug, `${project.repository} does not exist, or is private`);
 		else if (response.status === 403 || response.status === 429)
 			console.warn(`rate limited: ${slug} not checked online`);
