@@ -18,7 +18,7 @@ Contributions are welcome, most of all projects for the [showcase](https://cpui.
 | `pnpm build`          | Generates the content and builds the site into `dist/`.                                                    |
 | `pnpm preview`        | Serves the built site.                                                                                     |
 | `pnpm check`          | Generates the content, type-checks the TypeScript and Astro files, checks the formatting and the showcase. |
-| `pnpm test`           | Tests the parts of the showcase scripts that need no network.                                              |
+| `pnpm test`           | Tests the parts of the scripts that need no network or CPUI checkout.                                      |
 | `pnpm check:showcase` | Checks the files and images of the showcase; `--online` also checks the repositories.                      |
 | `pnpm scan:showcase`  | Lists the repositories with the `cpui` topic that the showcase lacks.                                      |
 | `pnpm format`         | Formats the source with Prettier.                                                                          |
@@ -30,20 +30,21 @@ Type checking uses TypeScript 7.1 with `@astrojs/ts-content-mapper`, which lets 
 
 ## Structure
 
-| Path                    | Contents                                                                         |
-| ----------------------- | -------------------------------------------------------------------------------- |
-| `astro.config.mjs`      | Site, Starlight, sidebar and code block configuration.                           |
-| `scripts/sync.mjs`      | Generates the guides, the component pages and their data from CPUI.              |
-| `src/components/`       | Starlight overrides (`Head`, `Header`, `Hero`, `PageFrame`) and page components. |
-| `src/lib/`              | Shared helpers: URLs and locales, component data, sections, live examples.       |
-| `src/route-data.ts`     | Per-section sidebars and the tables of contents of component pages.              |
-| `src/content/docs/`     | The landing and showcase pages; the guides and component pages are generated.    |
-| `src/content/showcase/` | The projects of the showcase, a folder each: `project.json` and its images.      |
-| `src/content/i18n/`     | The site's interface strings in English and Chinese.                             |
-| `src/data/zh.json`      | Chinese for the component pages.                                                 |
-| `src/styles/custom.css` | The site's styles.                                                               |
-| `public/live/`          | The live examples, compiled from CPUI to WebAssembly.                            |
-| `.github/`              | CI, the weekly showcase scan, the issue forms and `CONTRIBUTING.md`.             |
+| Path                    | Contents                                                                                              |
+| ----------------------- | ----------------------------------------------------------------------------------------------------- |
+| `astro.config.mjs`      | Site, Starlight, sidebar and code block configuration.                                                |
+| `scripts/sync.mjs`      | Generates the guides, the component pages and their data from CPUI; its parts are in `scripts/sync/`. |
+| `scripts/lib/`          | What the showcase scripts share.                                                                      |
+| `src/components/`       | Starlight overrides (`Head`, `Header`, `Hero`, `PageFrame`) and page components.                      |
+| `src/lib/`              | Shared helpers: URLs and locales, component data, sections, live examples.                            |
+| `src/route-data.ts`     | Per-section sidebars and the tables of contents of component pages.                                   |
+| `src/content/docs/`     | The landing and showcase pages; the guides and component pages are generated.                         |
+| `src/content/showcase/` | The projects of the showcase, a folder each: `project.json` and its images.                           |
+| `src/content/i18n/`     | The site's interface strings in English and Chinese.                                                  |
+| `src/data/zh.json`      | Chinese for the component pages.                                                                      |
+| `src/styles/custom.css` | The site's styles.                                                                                    |
+| `public/live/`          | The live examples, compiled from CPUI to WebAssembly.                                                 |
+| `.github/`              | CI, the weekly showcase scan, the issue forms and `CONTRIBUTING.md`.                                  |
 
 ## Generated content
 
