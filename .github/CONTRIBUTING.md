@@ -9,7 +9,7 @@ This is the source of [cpui.io](https://cpui.io). Everyone taking part is expect
 Any public project that uses CPUI is welcome, an application or a library. Choose what suits you:
 
 - **Add the `cpui` topic** to its GitHub repository. Once a week a scan lists the new ones in an issue for the maintainers, who look at each. An application still needs a screenshot, so adding it here as below is faster.
-- **Open an issue** with the form "Add a project to the showcase", or write to [support@deeix.ai](mailto:support@deeix.ai): the repository, the name, the author, one sentence and, for an application, a screenshot.
+- **Open an issue** with the form "Add a project to the showcase", or write to [support@deeix.com](mailto:support@deeix.com): the repository, the name, the author, one sentence and, for an application, a screenshot.
 - **Open a pull request** that adds a folder to `src/content/showcase/`:
 
   ```text

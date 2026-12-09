@@ -9,7 +9,7 @@
 任何使用 CPUI 的公开项目都欢迎，应用或库均可。按你的方便选一种：
 
 - **给仓库加上 `cpui` 话题标签**（GitHub topic）。每周一次的扫描会把新的列在一个 issue 里，由维护者逐个查看。应用仍然需要截图，所以按下面的方式提交更快。
-- **提一个 issue**，用"Add a project to the showcase"表单；或发邮件到 [support@deeix.ai](mailto:support@deeix.ai)：附上仓库链接、项目名、作者、一句话介绍，应用请再附一张截图。
+- **提一个 issue**，用"Add a project to the showcase"表单；或发邮件到 [support@deeix.com](mailto:support@deeix.com)：附上仓库链接、项目名、作者、一句话介绍，应用请再附一张截图。
 - **提一个 PR**，在 `src/content/showcase/` 下加一个文件夹：
 
   ```text
