@@ -1,10 +1,12 @@
-# Builds the site as Cloudflare does, and checks it and the showcase.
+# Builds the site as Cloudflare does, and checks it and the showcase. A pull request into `main`
+# must come from `dev`.
 name: CI
 
 on:
   pull_request:
+    branches: [dev, main]
   push:
-    branches: [main]
+    branches: [dev, main]
   workflow_dispatch:
 
 permissions:
@@ -15,6 +17,21 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # `main` is what Cloudflare deploys, and only `dev` is released into it.
+  source:
+    name: Release source
+    if: github.event_name == 'pull_request' && github.base_ref == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: A pull request into main comes from dev of this repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          if [ "$HEAD_REF" = dev ] && [ "$HEAD_REPOSITORY" = "$GITHUB_REPOSITORY" ]; then exit 0; fi
+          echo "::error::Pull requests into main come from dev; this one comes from $HEAD_REPOSITORY:$HEAD_REF."
+          exit 1
+
   site:
     runs-on: ubuntu-latest
     steps:
