@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: CPUI, the framework
+    url: https://github.com/DEEIX-AI/cpui/issues/new/choose
+    about: Bugs and requests for the library itself, and for its guides, go to the CPUI repository.

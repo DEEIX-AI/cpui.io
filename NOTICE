@@ -1,0 +1,16 @@
+cpui.io
+Copyright 2026 Chenyme (https://github.com/chenyme) and DEEIX AI (https://deeix.com)
+
+This product is licensed under the Apache License, Version 2.0.
+See the LICENSE file for the full license text.
+
+The guides, the component pages and the live examples are generated from, and compiled from,
+the CPUI repository (https://github.com/DEEIX-AI/cpui), which is licensed under the Apache
+License, Version 2.0.
+
+The projects in src/content/showcase/ are made and owned by their authors. Their names,
+descriptions and images are shown with the authors' permission. Write to support@deeix.ai, or
+open an issue, to have one changed or taken down.
+
+The license does not grant permission to use the CPUI name or logo; see
+https://github.com/DEEIX-AI/cpui/blob/main/TRADEMARKS.md.

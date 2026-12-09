@@ -1,0 +1,47 @@
+name: Add a project to the showcase
+description: Suggest an application or library built with CPUI.
+title: 'Showcase: '
+labels: ['showcase']
+body:
+  - type: input
+    id: repository
+    attributes:
+      label: Repository
+      placeholder: https://github.com/owner/name
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      placeholder: How the project is called.
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Author
+      placeholder: The person or team to credit.
+    validations:
+      required: true
+  - type: input
+    id: summary
+    attributes:
+      label: One sentence
+      placeholder: What it does, in under 140 characters.
+    validations:
+      required: true
+  - type: textarea
+    id: cover
+    attributes:
+      label: Cover
+      description: An application needs a screenshot, best 1600x900 and at least 800 px wide. Drag it here. A library needs none.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirm
+      options:
+        - label: The project uses CPUI and its repository is public.
+          required: true
+        - label: I am its author, or have the author's permission to show it and its screenshot.
+          required: true

@@ -2,6 +2,8 @@
 
 The source of [cpui.io](https://cpui.io), the documentation site of [CPUI](https://github.com/DEEIX-AI/cpui). It is built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build) and contains the landing page, a page for every component, and the guides in English and Chinese.
 
+Contributions are welcome, most of all projects for the [showcase](https://cpui.io/showcase/): see [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md).
+
 ## Requirements
 
 - Node.js and pnpm.
@@ -9,15 +11,17 @@ The source of [cpui.io](https://cpui.io), the documentation site of [CPUI](https
 
 ## Commands
 
-| Command        | Action                                                                |
-| -------------- | --------------------------------------------------------------------- |
-| `pnpm install` | Installs the dependencies.                                            |
-| `pnpm dev`     | Generates the content and starts the development server on port 4321. |
-| `pnpm build`   | Generates the content and builds the site into `dist/`.               |
-| `pnpm preview` | Serves the built site.                                                |
-| `pnpm check`   | Type-checks the TypeScript and Astro files and checks the formatting. |
-| `pnpm format`  | Formats the source with Prettier.                                     |
-| `pnpm sync`    | Generates the content only.                                           |
+| Command               | Action                                                                                |
+| --------------------- | ------------------------------------------------------------------------------------- |
+| `pnpm install`        | Installs the dependencies.                                                            |
+| `pnpm dev`            | Generates the content and starts the development server on port 4321.                 |
+| `pnpm build`          | Generates the content and builds the site into `dist/`.                               |
+| `pnpm preview`        | Serves the built site.                                                                |
+| `pnpm check`          | Type-checks the TypeScript and Astro files, checks the formatting and the showcase.   |
+| `pnpm check:showcase` | Checks the files and images of the showcase; `--online` also checks the repositories. |
+| `pnpm scan:showcase`  | Lists the repositories with the `cpui` topic that the showcase lacks.                 |
+| `pnpm format`         | Formats the source with Prettier.                                                     |
+| `pnpm sync`           | Generates the content only.                                                           |
 
 `dev` and `build` pass `--force` to clear Astro's render cache. Without it, a page cached before a change to the code block settings can reference a stylesheet that no longer exists.
 
@@ -32,11 +36,13 @@ Type checking uses TypeScript 7.1 with `@astrojs/ts-content-mapper`, which lets 
 | `src/components/`       | Starlight overrides (`Head`, `Header`, `Hero`, `PageFrame`) and page components. |
 | `src/lib/`              | Shared helpers: URLs and locales, component data, sections, live examples.       |
 | `src/route-data.ts`     | Per-section sidebars and the tables of contents of component pages.              |
-| `src/content/docs/`     | The landing pages; the guides and component pages are generated.                 |
+| `src/content/docs/`     | The landing and showcase pages; the guides and component pages are generated.    |
+| `src/content/showcase/` | The projects of the showcase, a folder each: `project.json` and its images.      |
 | `src/content/i18n/`     | The site's interface strings in English and Chinese.                             |
 | `src/data/zh.json`      | Chinese for the component pages.                                                 |
 | `src/styles/custom.css` | The site's styles.                                                               |
 | `public/live/`          | The live examples, compiled from CPUI to WebAssembly.                            |
+| `.github/`              | CI, the weekly showcase scan, the issue forms and `CONTRIBUTING.md`.             |
 
 ## Generated content
 
@@ -55,7 +61,7 @@ The content is generated from the CPUI repository, so the site always matches th
 - **Example sizes.** `src/data/widgets.json` records what each catalog row shows and how much room it needs, so that a page reserves that room before its canvas draws. After changing a widget or the catalog, run in the CPUI repository:
 
   ```sh
-  cargo test -p cpui --all-features --test snapshots measure_site -- --ignored
+  cargo run -p cpui-snapshots -- site
   ```
 
   Commit the result. `sync.mjs` fails when the file no longer matches the catalog.
@@ -76,4 +82,12 @@ and deploys with `npx wrangler deploy`. The build variables `NODE_VERSION` and `
 
 - Interface strings are in `src/content/i18n/en.json` and `zh-CN.json`, declared in `src/content.config.ts`.
 - The Chinese of the component pages is maintained in `src/data/zh.json`: titles and group names by key, and every other sentence by its English text. `sync.mjs` reports missing entries, which are shown in English.
-- The landing page is `src/content/docs/index.mdx` and the showcase page is `src/content/docs/showcase.mdx`, with the Chinese versions under `src/content/docs/zh-cn/`. The projects built with CPUI that it shows are listed in `src/data/showcase.json`, their icons and screenshots in `public/showcase/`; they are submitted through the showcase issue form in the CPUI repository.
+- The landing page is `src/content/docs/index.mdx` and the showcase page is `src/content/docs/showcase.mdx`, with the Chinese versions under `src/content/docs/zh-cn/`.
+
+## Showcase
+
+The page lists the projects of `src/content/showcase/`: one folder each, with `project.json` and its images, checked by the schema in `src/content.config.ts` and by `scripts/check-showcase.mjs`, which CI runs. Astro cuts each cover to 16:9 and makes the sizes the page needs. A project gets there by a pull request, an issue form or mail, as `.github/CONTRIBUTING.md` says; once a week `scripts/scan-showcase.mjs`, run by `.github/workflows/scan.yml`, opens an issue that lists the repositories with the `cpui` topic that are not shown yet.
+
+## License
+
+Apache License 2.0, see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). The projects in the showcase and their images belong to their authors.

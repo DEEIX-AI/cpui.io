@@ -1,0 +1,38 @@
+# Builds the site as Cloudflare does, and checks it and the showcase.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # The guides and component pages are generated from it; see README.md.
+      - name: Check out CPUI
+        run: git clone --depth 1 --branch main https://github.com/DEEIX-AI/cpui.git ../cpui
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Check the showcase
+        run: pnpm check:showcase --online
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: pnpm build
+      - run: pnpm check
