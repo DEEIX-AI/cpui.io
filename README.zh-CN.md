@@ -20,7 +20,6 @@ pnpm dev   # http://localhost:4321
 | `pnpm preview`        | 预览构建结果。                                      |
 | `pnpm check`          | 生成内容，然后检查类型、格式和项目展示。            |
 | `pnpm check:showcase` | 检查项目展示的文件和图片；`--online` 同时检查仓库。 |
-| `pnpm scan:showcase`  | 列出带 `cpui` 话题、尚未收录的仓库。                |
 | `pnpm sync`           | 仅生成内容。                                        |
 | `pnpm format`         | 用 Prettier 格式化源码。                            |
 
@@ -39,20 +38,20 @@ cargo run -p cpui-snapshots -- site      # widgets.json
 
 **翻译。** 界面文字在 `src/content/i18n/`。组件页的中文在 `src/data/zh.json`，以英文原文为键；`sync.mjs` 会报告缺少和多余的条目。
 
-**项目展示。** `src/content/showcase/` 里一个项目一个文件夹，由 `src/content.config.ts` 中的数据定义和 `scripts/check-showcase.mjs` 检查。项目通过 PR 或 issue 表单提交，见[贡献指南](.github/CONTRIBUTING.zh-CN.md)。
+**项目展示。** `src/content/showcase/` 里一个项目一个文件夹，由 `src/content.config.ts` 中的数据定义和 `scripts/check-showcase.mjs` 检查。项目只通过 issue 收录，见[贡献指南](.github/CONTRIBUTING.zh-CN.md)。
 
 ## 目录
 
 | 路径                            | 内容                                                                     |
 | ------------------------------- | ------------------------------------------------------------------------ |
 | `astro.config.mjs`              | 站点、Starlight、侧边栏和代码块配置。                                    |
-| `scripts/`                      | 内容生成（`sync/`），项目展示的检查、扫描和提交（`lib/`）。              |
+| `scripts/`                      | 内容生成（`sync/`），项目展示的检查和提交（`lib/`）。                    |
 | `src/components/`               | 对 Starlight 的覆盖（`Head`、`Header`、`Hero`、`PageFrame`）和页面组件。 |
 | `src/lib/`、`src/route-data.ts` | URL、语言、分区和在线示例的辅助代码。                                    |
 | `src/content/`                  | 首页和展示页、展示的项目、界面文字。                                     |
 | `src/data/`                     | 生成的数据、`stages.json`、`zh.json` 和项目分类。                        |
 | `public/live/`                  | 编译好的在线示例。                                                       |
-| `.github/`                      | CI、issue 表单、收录与扫描的工作流、贡献指南。                           |
+| `.github/`                      | CI、issue 表单、收录工作流、贡献指南。                                   |
 
 ## 部署
 

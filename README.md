@@ -20,7 +20,6 @@ pnpm dev   # http://localhost:4321
 | `pnpm preview`        | Serves the built site.                                                         |
 | `pnpm check`          | Generates the content, then checks types, formatting and the showcase.         |
 | `pnpm check:showcase` | Checks the showcase files and images; `--online` also checks the repositories. |
-| `pnpm scan:showcase`  | Lists repositories with the `cpui` topic that the showcase does not show yet.  |
 | `pnpm sync`           | Generates the content only.                                                    |
 | `pnpm format`         | Formats the source with Prettier.                                              |
 
@@ -39,20 +38,20 @@ cargo run -p cpui-snapshots -- site      # widgets.json
 
 **Translation.** Interface strings are in `src/content/i18n/`. The Chinese of the component pages is in `src/data/zh.json`, by the English text; `sync.mjs` reports missing and unused entries.
 
-**Showcase.** One folder per project in `src/content/showcase/`, checked by the schema in `src/content.config.ts` and by `scripts/check-showcase.mjs`. Projects arrive by pull request or by an issue form; see [CONTRIBUTING](.github/CONTRIBUTING.md).
+**Showcase.** One folder per project in `src/content/showcase/`, checked by the schema in `src/content.config.ts` and by `scripts/check-showcase.mjs`. Projects are added from issues only; see [CONTRIBUTING](.github/CONTRIBUTING.md).
 
 ## Layout
 
 | Path                            | Contents                                                               |
 | ------------------------------- | ---------------------------------------------------------------------- |
 | `astro.config.mjs`              | Site, Starlight, sidebar and code block configuration.                 |
-| `scripts/`                      | Content sync (`sync/`), showcase checks, scan and submission (`lib/`). |
+| `scripts/`                      | Content sync (`sync/`), showcase checks and submission (`lib/`).       |
 | `src/components/`               | Starlight overrides (`Head`, `Header`, `Hero`, `PageFrame`) and pages. |
 | `src/lib/`, `src/route-data.ts` | Helpers for URLs, locales, sections and the live examples.             |
 | `src/content/`                  | Landing and showcase pages, showcase projects, interface strings.      |
 | `src/data/`                     | Generated data, `stages.json`, `zh.json` and the showcase categories.  |
 | `public/live/`                  | The compiled live examples.                                            |
-| `.github/`                      | CI, the issue forms, the submission and scan workflows, contributing.  |
+| `.github/`                      | CI, the issue form, the submission workflow, contributing.             |
 
 ## Deployment
 
