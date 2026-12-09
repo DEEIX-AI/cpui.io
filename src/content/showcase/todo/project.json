@@ -1,0 +1,12 @@
+{
+	"name": "todo",
+	"repository": "Hunlongyu/todo",
+	"author": "Hunlongyu",
+	"kind": "application",
+	"description": {
+		"en": "A light, offline to-do list for Windows, one file with no installer.",
+		"zh": "轻量、离线的 Windows 待办清单，单文件免安装。"
+	},
+	"cover": "./cover.webp",
+	"icon": "./icon.webp"
+}

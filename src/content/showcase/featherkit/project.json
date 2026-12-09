@@ -1,0 +1,13 @@
+{
+	"name": "FeatherKit",
+	"repository": "Mystic-Stars/FeatherKit",
+	"author": "Mystic-Stars",
+	"kind": "application",
+	"description": {
+		"en": "A lightweight offline toolkit for developers.",
+		"zh": "轻量、离线可用的开发者工具箱。"
+	},
+	"cover": "./cover.webp",
+	"coverDark": "./cover-dark.webp",
+	"icon": "./icon.webp"
+}

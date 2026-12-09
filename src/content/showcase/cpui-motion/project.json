@@ -1,0 +1,10 @@
+{
+	"name": "cpui-motion",
+	"repository": "ohos-rs/cpui-motion",
+	"author": "ohos-rs",
+	"kind": "library",
+	"description": {
+		"en": "State-driven animation that keeps its velocity when the target changes.",
+		"zh": "由状态驱动的动画，目标改变时保持原有速度。"
+	}
+}

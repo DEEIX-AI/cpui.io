@@ -1,5 +1,5 @@
 ---
-// The site header: the brand, the three sections, search, the language and theme switches and
+// The site header: the brand, the sections, search, the language and theme switches and
 // the repository link.
 import Search from '@astrojs/starlight/components/Search.astro';
 import Logo from './Logo.astro';
@@ -9,9 +9,10 @@ const { t } = Astro.locals;
 const chinese = isChinese(Astro.locals.starlightRoute.locale);
 const path = pagePath(Astro.url.pathname);
 const sections = [
-	{ href: '/guides/guide/', label: t('site.nav.docs'), current: /^\/(guides|showcase)\//.test(path) },
+	{ href: '/guides/guide/', label: t('site.nav.docs'), current: path.startsWith('/guides/') },
 	{ href: '/components/', label: t('site.nav.components'), current: path.startsWith('/components/') },
 	{ href: '/icons/', label: t('site.nav.icons'), current: path.startsWith('/icons/') },
+	{ href: '/showcase/', label: t('site.nav.showcase'), current: path.startsWith('/showcase/') },
 ];
 ---
 

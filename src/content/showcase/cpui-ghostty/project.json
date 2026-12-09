@@ -1,0 +1,10 @@
+{
+	"name": "cpui-ghostty",
+	"repository": "ohos-rs/cpui-ghostty",
+	"author": "ohos-rs",
+	"kind": "library",
+	"description": {
+		"en": "A terminal widget built on libghostty-vt.",
+		"zh": "基于 libghostty-vt 的终端组件。"
+	}
+}

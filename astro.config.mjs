@@ -108,7 +108,6 @@ export default defineConfig({
 						page('Performance', '性能', 'guides/performance'),
 						page('Roadmap', '路线图', 'guides/roadmap'),
 						page('Versioning', '版本策略', 'guides/versioning'),
-						page('Showcase', '项目展示', 'showcase'),
 					],
 				},
 				{

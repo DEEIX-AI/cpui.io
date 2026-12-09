@@ -12,3 +12,4 @@ src/data/shared.json
 src/content/docs/icons/
 src/content/docs/zh-cn/icons/
 src/data/icon-categories.json
+.wrangler/

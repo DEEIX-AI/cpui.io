@@ -1,0 +1,12 @@
+{
+	"name": "Plinth",
+	"repository": "DEEIX-AI/plinth",
+	"author": "DEEIX-AI",
+	"kind": "application",
+	"featured": true,
+	"description": {
+		"en": "A fast, calm, local-first Markdown writing app.",
+		"zh": "快速、安静、本地优先的 Markdown 写作应用。"
+	},
+	"cover": "./cover.webp"
+}

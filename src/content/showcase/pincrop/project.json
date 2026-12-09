@@ -1,0 +1,11 @@
+{
+	"name": "PinCrop",
+	"repository": "Quorafind/PinCrop",
+	"author": "Quorafind",
+	"kind": "application",
+	"description": {
+		"en": "A minimal Windows picture-in-picture and multi-crop workbench.",
+		"zh": "极简的 Windows 画中画与多区域裁切工作台。"
+	},
+	"cover": "./cover.webp"
+}

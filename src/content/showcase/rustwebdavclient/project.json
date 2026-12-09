@@ -1,0 +1,11 @@
+{
+	"name": "RustWebDavClient",
+	"repository": "andywang1011/RustWebDavClient",
+	"author": "andywang1011",
+	"kind": "application",
+	"description": {
+		"en": "A lightweight WebDAV desktop client for Windows.",
+		"zh": "面向 Windows 的轻量 WebDAV 桌面客户端。"
+	},
+	"cover": "./cover.webp"
+}

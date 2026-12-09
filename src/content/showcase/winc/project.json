@@ -1,0 +1,12 @@
+{
+	"name": "Winc",
+	"repository": "DEEIX-AI/Winc",
+	"author": "DEEIX-AI",
+	"kind": "application",
+	"featured": true,
+	"description": {
+		"en": "A desktop editor that starts in about a tenth of a second and stays light with large files open.",
+		"zh": "启动只要约十分之一秒、打开大文件仍然轻快的桌面编辑器。"
+	},
+	"cover": "./cover.webp"
+}

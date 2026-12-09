@@ -8,7 +8,9 @@
 		"dev": "node scripts/sync.mjs && astro dev --force",
 		"build": "node scripts/sync.mjs && astro build --force",
 		"preview": "astro preview",
-		"check": "astro sync && tsc --noEmit --runExternalCode && prettier --check .",
+		"check": "astro sync && tsc --noEmit --runExternalCode && prettier --check . && node scripts/check-showcase.mjs",
+		"check:showcase": "node scripts/check-showcase.mjs",
+		"scan:showcase": "node scripts/scan-showcase.mjs",
 		"format": "prettier --write ."
 	},
 	"dependencies": {
