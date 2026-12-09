@@ -16,10 +16,11 @@ for (let page = 1; ; page++) {
 	if (items.length < 100) break;
 }
 
-// Not the framework itself, nor forks and archived repositories.
+// Not the framework or this site, nor forks and archived repositories.
+const own = new Set(['deeix-ai/cpui', 'deeix-ai/cpui.io']);
 const candidates = found.filter(
 	(repo) =>
-		!repo.fork && !repo.archived && repo.full_name !== 'DEEIX-AI/cpui' && !shown.has(repo.full_name.toLowerCase()),
+		!repo.fork && !repo.archived && !own.has(repo.full_name.toLowerCase()) && !shown.has(repo.full_name.toLowerCase()),
 );
 
 if (candidates.length === 0) {
