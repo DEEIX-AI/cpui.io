@@ -27,9 +27,13 @@
 | `name`              | 项目名，最多 40 个字符。                                                                                                                                            |
 | `repository`        | GitHub 上的 `owner/name`，必须公开且未归档。                                                                                                                        |
 | `author`            | 要署名的个人或团队。                                                                                                                                                |
+| `license`           | GitHub 上该仓库显示的 SPDX 协议标识，如 `MIT`、`GPL-3.0`，会与 GitHub 核对。                                                                                        |
 | `kind`              | `application`（应用）或 `library`（库）。                                                                                                                           |
-| `description.en`    | 10 到 140 个字符：写它做什么，不写它有多好。                                                                                                                        |
-| `description.zh`    | 可选。中文页面显示它，没有则显示英文。                                                                                                                              |
+| `official`          | DEEIX AI 自己做的项目填 `true`，它们在页面最上方有单独的「官方」分区；其他项目不用写。                                                                              |
+| `order`             | 可选的整数：项目在所在网格里的位置，数字小的在前；没有填的随后按名称排。                                                                                            |
+| `categories`        | 从 `src/data/showcase-categories.json` 里选一到两个键，第一个是主类，卡片显示的就是它，见[分类](#分类)。                                                            |
+| `description.en`    | 10 到 140 个字符的一句话，以句号结尾：写它是什么、做什么，写法为 "A ... that/for ..."，不写「快速」「漂亮」这类夸赞。                                               |
+| `description.zh`    | 可选，同样以句号（。）结尾。中文页面显示它，没有则显示英文。                                                                                                        |
 | `cover`             | 应用运行时的截图，宽度不小于 800 px、接近 16:9，最好 1600x900（PNG、JPEG 或 WebP，2 MB 以内）。网站会从上边按 16:9 裁切，重点内容请放在上面。库不需要，显示项目名。 |
 | `coverDark`、`icon` | 可选。`icon` 为方形，64 px 以上。                                                                                                                                   |
 
@@ -37,7 +41,17 @@
 
 提交项目即表示你确认自己是作者，或已得到作者同意展示项目及其截图。项目归各自的作者所有，可以应要求修改或撤下。
 
-排序：自家项目在前，然后应用在库之前，再按名称。
+项目不超过 12 个时，页面是一个网格，官方项目在前，每张卡片标出分类；超过后，页面给官方项目一个分区，其他项目按主分类各一个分区。网格里先按 `order`，再是应用在库之前，最后按名称。卡片显示项目名、封面、描述、作者和协议。
+
+### 分类
+
+分类沿用 App Store 的分类和名称，不另起一套，用户不用重新学。分类表是 `src/data/showcase-categories.json`，每项有英文和中文名。
+
+- 按应用**是做什么用的**选，不按它是用什么写的。Markdown 编辑器属于「效率」，代码编辑器属于「开发者工具」。
+- 给一个主类；只有确实兼具两者时才加第二个。同一个分类不重复写。
+- 新增分类要提 PR，附中文名和需要它的项目。名称取自 App Store，中文名取自苹果中文页面。
+- 游戏、摄影与录像、娱乐是有意不收的：CPUI 纯 CPU 渲染，它们需要的视频和 3D 内容暂不支持（见路线图），支持后再加回来。
+- 库用 `kind` 标记，同样要选分类。
 
 ## 其他改动
 
@@ -57,4 +71,12 @@ pnpm build
 
 哪些部分是生成的、怎么重新生成，见 [`README.md`](../README.md)。
 
-PR 提交到 `main`，标题用 `type: subject` 的格式，如 `feat: show the projects of one author together`，历史保持整洁。
+PR 提交到 `dev`，标题用 `type: subject` 的格式，如 `feat: show the projects of one author together`，历史保持整洁。
+
+## 分支和发布
+
+日常工作在 `dev`。`main` 就是 [cpui.io](https://cpui.io) 展示的内容：Cloudflare 会构建并部署每一次推送到 `main` 的提交，所以要发布一项改动，就是把 `dev` 合并进 `main`，只接受从 `dev` 发起、并通过「Release source」检查的 PR。Cloudflare 开启了其他分支构建时，推送到 `dev` 会生成预览。
+
+## 从 issue 收录项目
+
+给维护者看的。读完用表单提交的 issue，项目合适就加上标签 `accepted`。工作流 `showcase-submit.yml` 会按表单写出项目文件夹、运行检查，并向 `dev` 开一个会关闭该 issue 的 PR；表单缺了什么，它会在评论里说明，把标签去掉再加一次即可重试。合并 PR 和发布到 `main` 都由维护者来做。
