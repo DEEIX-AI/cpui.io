@@ -10,13 +10,13 @@ Projects are added from issues only. [Open an issue](https://github.com/DEEIX-AI
 
 A project qualifies when it uses CPUI and its repository is public and not archived. The form asks for:
 
-| Field          | What to write                                                                                                                                                                               |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Repository     | The GitHub address, as `https://github.com/owner/name`.                                                                                                                                     |
-| Name, Author   | How the project is called, and the person or team to credit.                                                                                                                                |
-| Type, Category | Application or library, and one [category](#categories).                                                                                                                                    |
-| One sentence   | In English, ending with a full stop, in the form "A ... that/for ...": what it is and does, without praise such as "fast" or "beautiful". Optionally the same in Chinese, ending with "。". |
-| Cover          | For an application, a screenshot of it running, near 16:9, at least 800 px wide, best 1600x900, with no personal data. A library needs none.                                                |
+| Field          | What to write                                                                                                                                                                                                                          |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Repository     | The GitHub address, as `https://github.com/owner/name`.                                                                                                                                                                                |
+| Name, Author   | How the project is called, and the person or team to credit.                                                                                                                                                                           |
+| Type, Category | Application or library, and one [category](#categories).                                                                                                                                                                               |
+| One sentence   | In English, up to 140 characters, ending with a full stop, in the form "A ... that/for ...": what it is and does, without praise such as "fast" or "beautiful". Optionally the same in Chinese, up to 80 characters, ending with "。". |
+| Cover          | For an application, a screenshot of it running, near 16:9, at least 800 px wide, best 1600x900, with no personal data. A library needs none.                                                                                           |
 
 By submitting you confirm that you are the author, or have the author's permission to show the project and its screenshot. The projects are made and owned by their authors; one can be changed or taken down on request, by an issue.
 

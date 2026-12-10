@@ -15,6 +15,7 @@ import {
 	isGitHubStorage,
 	readForm,
 	repositoryOf,
+	textProblem,
 } from './lib/submission.mjs';
 
 const categories = JSON.parse(readFileSync(new URL('../src/data/showcase-categories.json', import.meta.url), 'utf8'));
@@ -77,6 +78,12 @@ async function main(eventFile) {
 		description: chinese ? { en: english, zh: chinese } : { en: english },
 	};
 	if (!project.name || !project.author || !english) fail('The name, the author and the sentence are needed.');
+	const problem =
+		textProblem('The name', project.name, { max: 40 }) ??
+		textProblem('The author', project.author, { max: 40 }) ??
+		textProblem('The English sentence', english, { min: 10, max: 140, stop: '.' }) ??
+		(chinese && textProblem('The Chinese sentence', chinese, { min: 2, max: 80, stop: '。' }));
+	if (problem) fail(problem);
 
 	mkdirSync(folder, { recursive: true });
 	if (kind === 'application') {
