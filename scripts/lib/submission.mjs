@@ -46,6 +46,17 @@ export function isGitHubStorage(url) {
 	);
 }
 
+/**
+ * What is wrong with the text of a project's name, author or sentence, in words for the issue, or
+ * nothing. The limits are those of the schema in `src/content.config.ts`, which would otherwise
+ * stop the build with a message about the file, not the form.
+ */
+export function textProblem(label, text, { min = 1, max, stop }) {
+	if (text.length < min) return `${label} is too short: ${min} characters at least.`;
+	if (text.length > max) return `${label} is ${text.length} characters long; ${max} at most. Shorten it.`;
+	if (stop && !text.endsWith(stop)) return `${label} must end with "${stop}".`;
+}
+
 /** The address of the first image in the form's Cover field, written as Markdown or as HTML. */
 export const coverAddress = (text) =>
 	(text.match(/!\[[^\]]*\]\((https:\/\/[^)\s]+)\)/) ?? text.match(/<img[^>]+src="(https:\/\/[^"]+)"/))?.[1];
