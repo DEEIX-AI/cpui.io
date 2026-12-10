@@ -8,7 +8,14 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } fr
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { github, showcaseDir } from './lib/github.mjs';
-import { coverAddress, folderName, isGitHubAddress, readForm, repositoryOf } from './lib/submission.mjs';
+import {
+	coverAddress,
+	folderName,
+	isGitHubAddress,
+	isGitHubStorage,
+	readForm,
+	repositoryOf,
+} from './lib/submission.mjs';
 
 const categories = JSON.parse(readFileSync(new URL('../src/data/showcase-categories.json', import.meta.url), 'utf8'));
 
@@ -26,7 +33,7 @@ async function cover(text) {
 	if (!isGitHubAddress(address)) fail('The cover must be an image attached to the issue, not a link elsewhere.');
 	const response = await fetch(address, { headers: { 'user-agent': 'cpui-site' }, redirect: 'follow' });
 	if (!response.ok) fail(`The cover could not be downloaded (${response.status}).`);
-	if (!isGitHubAddress(response.url)) fail('The cover was served from outside GitHub.');
+	if (!isGitHubStorage(response.url)) fail('The cover was served from outside GitHub.');
 	if (!/^image\/(png|jpeg|webp)$/.test(response.headers.get('content-type') ?? ''))
 		fail('The cover must be a PNG, JPEG or WebP image.');
 	if (Number(response.headers.get('content-length')) > MAX_COVER) fail('The cover is over 10 MB.');
