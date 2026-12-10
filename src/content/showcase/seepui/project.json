@@ -1,0 +1,13 @@
+{
+	"name": "SeePUI",
+	"repository": "chi11321/SeePUI",
+	"author": "chi11321",
+	"license": "Apache-2.0",
+	"kind": "application",
+	"category": "utilities",
+	"description": {
+		"en": "A lightweight cross-platform screenshot tool with scrolling capture, annotation, offline OCR and pinning.",
+		"zh": "基于 Rust 与 CPUI 构建的轻量级跨平台桌面截图工具，集智能截图、双向长截图、标注编辑、离线 OCR 与贴图置顶于一身。"
+	},
+	"cover": "./cover.webp"
+}
