@@ -1,0 +1,13 @@
+{
+	"name": "QuickFile",
+	"repository": "dhjz/QuickFile",
+	"author": "dhjz",
+	"license": "MIT",
+	"kind": "application",
+	"category": "developer-tools",
+	"description": {
+		"en": "A lightweight Windows file shelf under 3 MB, with grouped folders, global hotkeys and a staging tray.",
+		"zh": "纯 CPU 渲染的轻量 Windows 文件面板，支持分组悬浮、全局热键、拖拽多选与文件暂存区。"
+	},
+	"cover": "./cover.webp"
+}
