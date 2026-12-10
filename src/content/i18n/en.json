@@ -15,5 +15,7 @@
 	"site.component.reference": "API reference",
 	"site.component.setting": "Setting",
 	"site.component.description": "Description",
-	"site.component.shared": "Settings and results every widget has"
+	"site.component.shared": "Settings and results every widget has",
+	"site.showcase.official": "Official",
+	"site.showcase.external": "Opens in a new tab"
 }

@@ -13,6 +13,8 @@ const strings = z
 		'site.nav.showcase': z.string(),
 		'site.nav.components': z.string(),
 		'site.nav.icons': z.string(),
+		'site.showcase.official': z.string(),
+		'site.showcase.external': z.string(),
 		'site.language.short': z.string(),
 		'site.language.name': z.string(),
 		'site.theme.toggle': z.string(),
@@ -41,8 +43,8 @@ const showcase = defineCollection({
 				/** `owner/name` on GitHub. */
 				repository: z.string().regex(/^[\w.-]+\/[\w.-]+$/, 'Use owner/name, as on GitHub'),
 				author: z.string().min(1).max(40),
-				/** The SPDX identifier GitHub shows for the repository, such as `MIT` or `GPL-3.0`. */
-				license: z.string().min(2).max(40),
+				/** The SPDX identifier GitHub shows for the repository, such as `MIT` or `GPL-3.0`; none when GitHub shows none. */
+				license: z.string().min(2).max(40).optional(),
 				kind: z.enum(['application', 'library']),
 				/** A key of `src/data/showcase-categories.json`. */
 				category: z.enum(Object.keys(categories) as [keyof typeof categories, ...(keyof typeof categories)[]]),

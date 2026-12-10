@@ -15,5 +15,7 @@
 	"site.component.reference": "接口",
 	"site.component.setting": "设置",
 	"site.component.description": "说明",
-	"site.component.shared": "所有组件共有的设置和结果"
+	"site.component.shared": "所有组件共有的设置和结果",
+	"site.showcase.official": "官方",
+	"site.showcase.external": "在新标签页打开"
 }

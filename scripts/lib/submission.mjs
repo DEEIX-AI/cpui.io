@@ -34,6 +34,18 @@ export function isGitHubAddress(url) {
 	);
 }
 
+/**
+ * Whether `url`, where a download ended after its redirects, is storage GitHub serves attachments
+ * from: its own hosts, or the Amazon S3 buckets it redirects `user-attachments` to.
+ */
+export function isGitHubStorage(url) {
+	const { protocol, hostname } = new URL(url);
+	return (
+		protocol === 'https:' &&
+		(isGitHubAddress(url) || /^github-production-[a-z-]+-[0-9a-f]+\.s3\.amazonaws\.com$/.test(hostname))
+	);
+}
+
 /** The address of the first image in the form's Cover field, written as Markdown or as HTML. */
 export const coverAddress = (text) =>
 	(text.match(/!\[[^\]]*\]\((https:\/\/[^)\s]+)\)/) ?? text.match(/<img[^>]+src="(https:\/\/[^"]+)"/))?.[1];

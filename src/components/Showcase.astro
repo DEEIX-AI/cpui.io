@@ -12,7 +12,7 @@ import ShowcaseCard from './ShowcaseCard.astro';
 
 const grouped = 12;
 const chinese = isChinese(Astro.locals.starlightRoute.locale);
-const official = chinese ? '官方' : 'Official';
+const official = Astro.locals.t('site.showcase.official');
 const rank = (kind: string) => (kind === 'library' ? 1 : 0);
 const projects = (await getCollection('showcase'))
 	.map((entry) => entry.data)

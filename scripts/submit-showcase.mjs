@@ -8,9 +8,18 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } fr
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { github, showcaseDir } from './lib/github.mjs';
-import { coverAddress, folderName, isGitHubAddress, readForm, repositoryOf } from './lib/submission.mjs';
+import {
+	coverAddress,
+	folderName,
+	isGitHubAddress,
+	isGitHubStorage,
+	readForm,
+	repositoryOf,
+} from './lib/submission.mjs';
 
 const categories = JSON.parse(readFileSync(new URL('../src/data/showcase-categories.json', import.meta.url), 'utf8'));
+
+const MAX_COVER = 10 * 1024 * 1024;
 
 class Problem extends Error {}
 const fail = (message) => {
@@ -24,10 +33,12 @@ async function cover(text) {
 	if (!isGitHubAddress(address)) fail('The cover must be an image attached to the issue, not a link elsewhere.');
 	const response = await fetch(address, { headers: { 'user-agent': 'cpui-site' }, redirect: 'follow' });
 	if (!response.ok) fail(`The cover could not be downloaded (${response.status}).`);
-	if (!isGitHubAddress(response.url)) fail('The cover was served from outside GitHub.');
-	if (!response.headers.get('content-type')?.startsWith('image/')) fail('The cover is not an image.');
+	if (!isGitHubStorage(response.url)) fail('The cover was served from outside GitHub.');
+	if (!/^image\/(png|jpeg|webp)$/.test(response.headers.get('content-type') ?? ''))
+		fail('The cover must be a PNG, JPEG or WebP image.');
+	if (Number(response.headers.get('content-length')) > MAX_COVER) fail('The cover is over 10 MB.');
 	const image = Buffer.from(await response.arrayBuffer());
-	if (image.length > 10 * 1024 * 1024) fail('The cover is over 10 MB.');
+	if (image.length > MAX_COVER) fail('The cover is over 10 MB.');
 	return sharp(image).resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer();
 }
 
@@ -42,10 +53,8 @@ async function main(eventFile) {
 	if (!answer.ok) fail(`GitHub answered ${answer.status} for ${repository}.`);
 	const repo = await answer.json();
 	if (repo.archived) fail(`${repository} is archived.`);
-	const license = repo.license?.spdx_id;
-	if (!license || license === 'NOASSERTION') {
-		fail(`GitHub shows no license for ${repository}. Add a LICENSE file, so that the card can name it.`);
-	}
+	// The card names the license GitHub shows, and none when GitHub shows none.
+	const license = repo.license?.spdx_id !== 'NOASSERTION' ? repo.license?.spdx_id : undefined;
 
 	const slug = folderName(repo.name);
 	if (!slug) fail(`No folder name can be made from ${repo.name}.`);

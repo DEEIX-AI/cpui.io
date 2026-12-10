@@ -9,7 +9,8 @@
 		"drawer",
 		"toast",
 		"context_menu",
-		"hover_card"
+		"hover_card",
+		"tooltip_with"
 	],
 	"scrolls": ["list", "table", "scroll"],
 	"compact": {

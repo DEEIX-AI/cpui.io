@@ -16,6 +16,18 @@ const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const FILES = /^(project\.json|cover(-dark)?\.(png|jpe?g|webp)|icon\.(png|webp))$/;
 const MAX_BYTES = 2 * 1024 * 1024;
 
+// The issue form lists the categories by hand: it must offer exactly those of the table.
+const categories = JSON.parse(readFileSync(new URL('../src/data/showcase-categories.json', import.meta.url), 'utf8'));
+const form = readFileSync(new URL('../.github/ISSUE_TEMPLATE/showcase.yml', import.meta.url), 'utf8');
+const offered = form
+	.match(/id: category[\s\S]*?options:\n((?:\s+- .+\n)+)/)?.[1]
+	.match(/- (.+)/g)
+	?.map((line) => line.slice(2));
+const wanted = Object.values(categories).map((name) => name.en);
+if (JSON.stringify(offered) !== JSON.stringify(wanted)) {
+	problem('showcase.yml', `the category options are [${offered}], the table has [${wanted}]`);
+}
+
 const projects = [];
 for (const entry of readdirSync(root, { withFileTypes: true })) {
 	if (!entry.isDirectory()) {
@@ -71,18 +83,24 @@ for (const { slug, dir, project } of projects) {
 
 if (online) {
 	for (const { slug, project } of projects) {
-		const response = await github(`repos/${project.repository}`);
-		if (response.status === 404) problem(slug, `${project.repository} does not exist, or is private`);
+		// A network failure or a server error says nothing about the project: it is reported, not failed.
+		const response = await github(`repos/${project.repository}`).catch(() => undefined);
+		if (!response || response.status >= 500) console.warn(`GitHub unavailable: ${slug} not checked online`);
+		else if (response.status === 404) problem(slug, `${project.repository} does not exist, or is private`);
 		else if (response.status === 403 || response.status === 429)
 			console.warn(`rate limited: ${slug} not checked online`);
 		else if (!response.ok) problem(slug, `GitHub answered ${response.status} for ${project.repository}`);
 		else {
 			const repository = await response.json();
 			if (repository.archived) problem(slug, `${project.repository} is archived`);
-			// GitHub reports `NOASSERTION`, or no license, when it cannot identify one; the declared license stays.
+			// The license is the one GitHub shows; none when GitHub shows none (or `NOASSERTION`).
 			const license = repository.license?.spdx_id;
-			if (license && license !== 'NOASSERTION' && license !== project.license)
-				problem(slug, `license is "${project.license}", GitHub shows "${license}"`);
+			const shown = license && license !== 'NOASSERTION' ? license : undefined;
+			if (shown !== project.license)
+				problem(
+					slug,
+					`license is ${project.license ? `"${project.license}"` : 'missing'}, GitHub shows ${shown ? `"${shown}"` : 'none'}`,
+				);
 		}
 	}
 }
