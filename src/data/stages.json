@@ -10,6 +10,7 @@
 		"toast",
 		"context_menu",
 		"hover_card",
+		"floating_panel",
 		"tooltip_with"
 	],
 	"scrolls": ["list", "table", "scroll"],

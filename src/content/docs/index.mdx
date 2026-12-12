@@ -4,7 +4,7 @@ description: A native UI framework for Rust desktop apps, rendered on the CPU, w
 template: splash
 hero:
   title: '<span>Native desktop apps in Rust,</span> <span>drawn on the CPU</span>'
-  tagline: An immediate-mode UI framework that needs no GPU. A window uses about 27 MB of memory, and a small app is a 2 MB executable.
+  tagline: An immediate-mode UI framework that needs no GPU. An idle 800×600 window uses about 28 MB of memory.
   actions:
     - text: Get started
       link: /guides/guide/
@@ -27,7 +27,7 @@ import LiveView from '../../components/LiveView.astro';
 	</div>
 	<div>
 		<p class="title">Lightweight</p>
-		<p>A window uses 27 MB of memory. A small app is a 2 MB executable and starts within 0.1 seconds on macOS.</p>
+		<p>An idle 800×600 window uses about 28 MB of memory. The <code>hello</code> example is about 3 MB and shows a window within 0.1 seconds on macOS.</p>
 	</div>
 	<div>
 		<p class="title">Efficient</p>
@@ -80,5 +80,5 @@ Add CPUI to your project, then read the [guide](/guides/guide/):
 
 ```toml
 [dependencies]
-cpui = "0.2.1"
+cpui = "0.3.0"
 ```

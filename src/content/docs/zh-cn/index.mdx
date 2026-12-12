@@ -4,7 +4,7 @@ description: 原生、轻量的 Rust 桌面界面框架：完全在 CPU 上渲�
 template: splash
 hero:
   title: '<span>用 Rust 构建原生桌面应用，</span><span>由 CPU 绘制</span>'
-  tagline: 即时模式的界面框架，不需要 GPU。一个窗口约占 27 MB 内存，小应用的可执行文件只有 2 MB。
+  tagline: 即时模式的界面框架，不需要 GPU。空闲的 800×600 窗口约占 28 MB 内存。
   actions:
     - text: 开始使用
       link: /zh-cn/guides/guide/
@@ -27,7 +27,7 @@ import LiveView from '../../../components/LiveView.astro';
 	</div>
 	<div>
 		<p class="title">轻量</p>
-		<p>一个窗口占用 27 MB 内存。小型应用的可执行文件仅 2 MB，在 macOS 上 0.1 秒内启动。</p>
+		<p>空闲的 800×600 窗口约占 28 MB 内存。<code>hello</code> 示例约为 3 MB，在 macOS 上 0.1 秒内显示窗口。</p>
 	</div>
 	<div>
 		<p class="title">高效</p>
@@ -80,5 +80,5 @@ fn main() -> Result<(), cpui::Error> {
 
 ```toml
 [dependencies]
-cpui = "0.2.1"
+cpui = "0.3.0"
 ```
