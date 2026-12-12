@@ -1,0 +1,13 @@
+{
+	"name": "cpman",
+	"repository": "lexingsen/cpman",
+	"author": "lexingsen",
+	"license": "MIT",
+	"kind": "application",
+	"category": "developer-tools",
+	"description": {
+		"en": "An open-source Postman-style API client built with Rust + CPUI, with a desktop GUI, CLI, and MCP sharing the same workspace.",
+		"zh": "基于 Rust + CPUI 的开源 Postman 风格 API 客户端，桌面 GUI、CLI 与 MCP 共享同一份工作区。"
+	},
+	"cover": "./cover.webp"
+}
