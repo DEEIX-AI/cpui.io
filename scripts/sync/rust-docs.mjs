@@ -82,11 +82,16 @@ export function rustDocs(root) {
 	/** The first paragraph of the documentation of the public method `name`, on `Ui` if `onUi`. */
 	function summary(name, onUi) {
 		const signature = new RegExp(`\\n\\s*pub (?:const )?fn ${name}\\b`, 'g');
-		for (const file of onUi ? rustFiles : [...settingFiles, ...rustFiles]) {
+		for (const [index, file] of (onUi ? rustFiles : [...settingFiles, ...rustFiles]).entries()) {
 			for (const match of file.matchAll(signature)) {
 				const before = file.slice(0, match.index);
 				const owner = before.slice(before.lastIndexOf('\nimpl')).split('\n')[1];
 				if (onUi && !/ Ui<'/.test(owner)) {
+					continue;
+				}
+				// A style setting forwards to `Style`, not to another type that shares the name,
+				// such as `BoxShadow::offset`.
+				if (!onUi && index === 0 && !/ Style\b/.test(owner)) {
 					continue;
 				}
 				return docBefore(file, match.index);
