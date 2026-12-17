@@ -1,0 +1,13 @@
+{
+	"name": "ClipShelf",
+	"repository": "wencun521/ClipShelf",
+	"author": "wencun521",
+	"license": "MIT",
+	"kind": "application",
+	"category": "productivity",
+	"description": {
+		"en": "A Windows clipboard history manager that keeps text, images and file paths locally, with instant search and one-key repaste.",
+		"zh": "Windows 本地剪贴板历史管理器，自动保存文本、图片与文件，支持搜索、置顶、收藏和一键回贴。"
+	},
+	"cover": "./cover.webp"
+}
