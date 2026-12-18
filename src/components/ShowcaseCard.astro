@@ -38,7 +38,7 @@ const cover = {
 	<div class="cover">
 		{p.cover ? (
 			<>
-				<Image {...cover} src={p.cover} class={p.coverDark && 'light'} />
+				<Image {...cover} src={(chinese && p.coverZh) || p.cover} class={p.coverDark && 'light'} />
 				{p.coverDark && <Image {...cover} src={p.coverDark} class="dark" />}
 			</>
 		) : (
