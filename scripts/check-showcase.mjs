@@ -13,7 +13,7 @@ const problems = [];
 const problem = (slug, text) => problems.push(`${slug}: ${text}`);
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-const FILES = /^(project\.json|cover(-dark)?\.(png|jpe?g|webp)|icon\.(png|webp))$/;
+const FILES = /^(project\.json|cover(-dark|-zh)?\.(png|jpe?g|webp)|icon\.(png|webp))$/;
 const MAX_BYTES = 2 * 1024 * 1024;
 
 // The issue form lists the categories by hand: it must offer exactly those of the table.
@@ -46,7 +46,7 @@ for (const entry of readdirSync(root, { withFileTypes: true })) {
 	}
 	projects.push({ slug, dir, project });
 	for (const file of readdirSync(dir)) {
-		if (!FILES.test(file)) problem(slug, `${file} is not one of project.json, cover, cover-dark or icon`);
+		if (!FILES.test(file)) problem(slug, `${file} is not one of project.json, cover, cover-dark, cover-zh or icon`);
 	}
 }
 
@@ -56,7 +56,7 @@ for (const { slug, dir, project } of projects) {
 	if (seen.has(repository)) problem(slug, `${project.repository} is already shown by ${seen.get(repository)}`);
 	seen.set(repository, slug);
 
-	for (const key of ['cover', 'coverDark', 'icon']) {
+	for (const key of ['cover', 'coverDark', 'coverZh', 'icon']) {
 		if (!project[key]) continue;
 		const file = join(dir, project[key]);
 		let size;
