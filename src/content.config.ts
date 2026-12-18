@@ -61,6 +61,8 @@ const showcase = defineCollection({
 				cover: image().optional(),
 				/** The cover for the dark theme, where the app looks different in it. */
 				coverDark: image().optional(),
+				/** The cover on the Chinese pages, where the picture has Chinese text of its own. */
+				coverZh: image().optional(),
 				/** A square logo. */
 				icon: image().optional(),
 			})

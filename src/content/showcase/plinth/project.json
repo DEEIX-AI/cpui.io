@@ -11,5 +11,6 @@
 		"zh": "本地优先的 Markdown 写作应用。"
 	},
 	"cover": "./cover.webp",
+	"coverZh": "./cover-zh.webp",
 	"icon": "./icon.webp"
 }

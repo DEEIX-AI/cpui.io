@@ -59,12 +59,12 @@ PR 提交到 `dev`，标题用 `type: subject` 的格式，如 `feat: show the p
 
 **项目文件。**每个项目是 `src/content/showcase/` 下的一个文件夹，含 `project.json` 和图片，由 `pnpm check:showcase --online` 检查。项目不超过 12 个时，页面是一个网格，官方项目在前，每张卡片标出分类；超过后，页面给官方项目一个分区，其他项目按分类各一个分区。
 
-| 字段                    | 含义                                                                                                         |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `name`、`author`        | 各最多 40 个字符。                                                                                           |
-| `repository`、`license` | GitHub 上的 `owner/name` 和 GitHub 显示的 SPDX 许可证标识（GitHub 没有显示就不写），两者都会与 GitHub 核对。 |
-| `kind`、`category`      | `application` 或 `library`，以及 `showcase-categories.json` 里的一个键。                                     |
-| `description.en`、`.zh` | 10 到 140 个字符的一句话（`.zh` 最多 80），以 "." 或「。」结尾；`.zh` 可选，中文页显示。                     |
-| `cover`、`coverDark`    | 截图，2 MB 以内；`coverDark` 是深色主题下的封面。库两者都不需要。                                            |
-| `icon`                  | 方形 logo，64 px 以上。                                                                                      |
-| `official`、`order`     | `official` 标记 DEEIX AI 自己做的项目；`order` 是整数，数字小的靠前。                                        |
+| 字段                            | 含义                                                                                                         |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `name`、`author`                | 各最多 40 个字符。                                                                                           |
+| `repository`、`license`         | GitHub 上的 `owner/name` 和 GitHub 显示的 SPDX 许可证标识（GitHub 没有显示就不写），两者都会与 GitHub 核对。 |
+| `kind`、`category`              | `application` 或 `library`，以及 `showcase-categories.json` 里的一个键。                                     |
+| `description.en`、`.zh`         | 10 到 140 个字符的一句话（`.zh` 最多 80），以 "." 或「。」结尾；`.zh` 可选，中文页显示。                     |
+| `cover`、`coverDark`、`coverZh` | 截图，2 MB 以内；`coverDark` 是深色主题下的封面，`coverZh` 是中文页的封面。库都不需要。                      |
+| `icon`                          | 方形 logo，64 px 以上。                                                                                      |
+| `official`、`order`             | `official` 标记 DEEIX AI 自己做的项目；`order` 是整数，数字小的靠前。                                        |
