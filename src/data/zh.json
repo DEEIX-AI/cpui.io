@@ -755,6 +755,10 @@
 		"Asks for a frame on every move of the pointer over the canvas, where normally a frame follows only a change of the hovered widget, a drag or a touch. For anything drawn from the pointer's position, such as a crosshair or a readout under the pointer, read with `Ui::pointer` and `Ui::set_cursor`.": "指针在画布上每次移动都请求一帧；通常只有在悬停的组件改变、拖动或触摸时才会重绘。凡是根据指针位置绘制的内容，例如十字准星或指针旁的读数，用 `Ui::pointer` 读取位置，用 `Ui::set_cursor` 设置光标。",
 		"Asks for a frame on every move of the pointer over the area, where normally a frame follows only a change of the hovered widget, a drag or a touch. For anything drawn from the pointer's position, such as a link that shows the hand cursor, a crosshair, or a readout under the pointer, read with `Ui::pointer` and `Ui::set_cursor`.": "指针在区域上每次移动都请求一帧；通常只有在悬停的组件改变、拖动或触摸时才会重绘。凡是根据指针位置绘制的内容，例如显示手形光标的链接、十字准星或指针旁的读数，用 `Ui::pointer` 读取位置，用 `Ui::set_cursor` 设置光标。",
 		"Letter spacing": "字间距",
-		"Read-only values beside their labels": "标签旁的只读值"
+		"Read-only values beside their labels": "标签旁的只读值",
+		"Relative width weights for the columns of a `grid_cols` or `grid` container.": "为 `grid_cols` 或 `grid` 容器的各列设置相对宽度权重。",
+		"Relative height weights for the rows of a `grid_cols` or `grid` container with a definite height (fixed, filling or `min_h` taller than the content).": "为有确定高度（固定高度、填充高度或高于内容的 `min_h`）的 `grid_cols` 或 `grid` 容器的各行设置相对高度权重。",
+		"Omits the − and + buttons; Up and Down still step the value.": "省略 − 和 + 按钮；上下方向键仍可步进数值。",
+		"Omits the − and + buttons beside the field; the keyboard still types and steps the segments.": "省略输入框旁的 − 和 + 按钮；键盘仍可输入数字并步进各段。"
 	}
 }

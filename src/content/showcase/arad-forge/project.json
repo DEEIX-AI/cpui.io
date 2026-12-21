@@ -1,0 +1,13 @@
+{
+	"name": "arad-forge",
+	"repository": "shoval-dev/arad-forge",
+	"author": "Shoval",
+	"license": "GPL-3.0",
+	"kind": "application",
+	"category": "developer-tools",
+	"description": {
+		"en": "A PVF/NPK workbench supporting versions 40-115, with script editing, game data visualization and AI assistance.",
+		"zh": "支持40-115版本的PVF / NPK工作台，支持脚本编辑、游戏数据可视化和 AI 协助。"
+	},
+	"cover": "./cover.webp"
+}
