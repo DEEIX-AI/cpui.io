@@ -1,0 +1,13 @@
+{
+	"name": "shelly",
+	"repository": "WEP-56/shelly-ssh",
+	"author": "WEP-56",
+	"license": "GPL-3.0",
+	"kind": "application",
+	"category": "developer-tools",
+	"description": {
+		"en": "An SSH client based on CPUI.",
+		"zh": "基于CPUI的SSH客户端。"
+	},
+	"cover": "./cover.webp"
+}
