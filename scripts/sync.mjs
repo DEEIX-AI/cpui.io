@@ -2,6 +2,7 @@
 // - the guides, from `docs/` and `docs/zh-CN/`, with Starlight front matter;
 // - the component pages and their data, from the catalog example and the documentation comments;
 // - the icon pages.
+// It also copies the guide for coding agents, `public/skill/`, to where `npx skills` looks for it.
 // The parts are in `scripts/sync/`; this file runs them in order.
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -11,6 +12,7 @@ import { readJson, writeJson } from './sync/files.mjs';
 import { syncGuides } from './sync/guides.mjs';
 import { syncIcons } from './sync/icons.mjs';
 import { catalogRows, rustDocs } from './sync/rust-docs.mjs';
+import { syncSkill } from './sync/skill.mjs';
 
 const site = join(dirname(fileURLToPath(import.meta.url)), '..');
 // The CPUI repository: beside this one unless `CPUI_DIR` says otherwise.
@@ -43,5 +45,7 @@ checkTranslations(components, widgets, docs.shared, zh);
 writeComponentPages(site, components, zh);
 
 const categories = syncIcons(site, root);
+
+syncSkill(site);
 
 console.log(`synced ${guides} guides, ${components.length} component pages and ${categories.length + 1} icon pages`);
