@@ -6,7 +6,7 @@ description: Build, style, debug and test CPUI desktop apps in Rust with cpui-te
 # Build a CPUI app in Rust
 
 This guide matches CPUI 0.4.3. It is served at `https://cpui.io/skill/SKILL.md`.
-Its links are relative to that address. Download the linked files once to search them:
+Download the linked files once to search them:
 
 ```sh
 curl -sSf --create-dirs -o "target/cpui-skill/#1.md" \
@@ -86,23 +86,23 @@ pub fn launch() -> Result<(), cpui::Error> {
 
 ## Find a task
 
-- [Layout](references/layout.md) covers sizing, breakpoints, alignment, grids, layers and theme.
-- [Widgets](references/widgets.md) covers buttons, icons, badges, sidebar, tabs, text and images.
-- [Forms](references/inputs.md) covers choices, dates, numbers, Tab, validation and focus after a row is deleted.
-- [Editing](references/editing.md) covers inline edits, textarea, Enter, Shift+Enter and Escape.
-- [Lists](references/collections.md) covers virtual rows, overscan, scroll offsets, jumps and focus.
-- [Tables](references/tables.md) covers headers, widths, sorting, selection and right clicks.
-- [Dragging](references/drag.md) covers clickable containers, drop targets and reordering.
-- [Navigation](references/navigation.md) covers split panes, trees and breadcrumbs.
-- [Menus](references/menus.md) covers shortcuts, repeated keys, actions and popovers.
-- [Dialogs](references/popups.md) covers confirmation, sheets, tooltips, toasts and Undo.
-- [Runtime](references/state.md) covers windows, workers, files, timers and host tests.
-- [Canvas](references/drawing.md) covers charts, pointer input, hit tests and gradients.
-- [Testing](references/testing.md) covers `audit`, gestures, roles, PNGs, themes and time.
+- [Layout](https://cpui.io/skill/references/layout.md) covers sizing, breakpoints, alignment, grids, layers and theme.
+- [Widgets](https://cpui.io/skill/references/widgets.md) covers buttons, icons, badges, sidebar, tabs, text and images.
+- [Forms](https://cpui.io/skill/references/inputs.md) covers choices, dates, numbers, Tab, validation and focus after a row is deleted.
+- [Editing](https://cpui.io/skill/references/editing.md) covers inline edits, textarea, Enter, Shift+Enter and Escape.
+- [Lists](https://cpui.io/skill/references/collections.md) covers virtual rows, overscan, scroll offsets, jumps and focus.
+- [Tables](https://cpui.io/skill/references/tables.md) covers headers, widths, sorting, selection and right clicks.
+- [Dragging](https://cpui.io/skill/references/drag.md) covers clickable containers, drop targets and reordering.
+- [Navigation](https://cpui.io/skill/references/navigation.md) covers split panes, trees and breadcrumbs.
+- [Menus](https://cpui.io/skill/references/menus.md) covers shortcuts, repeated keys, actions and popovers.
+- [Dialogs](https://cpui.io/skill/references/popups.md) covers confirmation, sheets, tooltips, toasts and Undo.
+- [Runtime](https://cpui.io/skill/references/state.md) covers windows, workers, files, timers and host tests.
+- [Canvas](https://cpui.io/skill/references/drawing.md) covers charts, pointer input, hit tests and gradients.
+- [Testing](https://cpui.io/skill/references/testing.md) covers `audit`, gestures, roles, PNGs, themes and time.
 
 ## Before you finish
 
-- Run project checks and [`audit(&mut h)`](references/testing.md) at usual and minimum sizes in both themes.
+- Run project checks and [`audit(&mut h)`](https://cpui.io/skill/references/testing.md) at usual and minimum sizes in both themes.
 - Inspect PNGs for contrast, clipping, long text, popups and the last row. Write a test for each applicable case below.
 - Keep an edit or selection active while scrolling, sorting, filtering or narrowing the window.
 - Try Delete, Undo or a shortcut after the target leaves the view.
