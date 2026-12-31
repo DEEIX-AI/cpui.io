@@ -22,8 +22,6 @@ if (!existsSync(join(root, 'crates/cpui'))) {
 }
 const data = (name) => join(site, 'src/data', name);
 
-const guides = syncGuides(site, root);
-
 const snippets = catalogRows(root);
 const widgets = readJson(data('widgets.json'));
 for (const [i, widget] of widgets.entries()) {
@@ -43,6 +41,9 @@ checkStages(components, readJson(data('stages.json')));
 const zh = readJson(data('zh.json'));
 checkTranslations(components, widgets, docs.shared, zh);
 writeComponentPages(site, components, zh);
+
+// Write the window reference after the catalog resets the component directories.
+const guides = syncGuides(site, root);
 
 const categories = syncIcons(site, root);
 
