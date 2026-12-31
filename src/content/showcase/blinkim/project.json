@@ -1,0 +1,12 @@
+{
+	"name": "BlinkIM",
+	"repository": "ssshier/blinkim",
+	"author": "ssshier",
+	"kind": "application",
+	"category": "utilities",
+	"description": {
+		"en": "A cross-platform messenger for chatting, transferring files and sharing clipboard contents over a local network.",
+		"zh": "可在局域网内聊天、传输文件和共享剪贴板内容的跨平台应用。"
+	},
+	"cover": "./cover.webp"
+}

@@ -1,0 +1,14 @@
+{
+	"name": "Helmr",
+	"repository": "num-scope/helmr",
+	"author": "wu-clan",
+	"license": "MIT",
+	"kind": "application",
+	"category": "developer-tools",
+	"description": {
+		"en": "A desktop workspace for chatting with coding agents across projects and tracking tasks on local and remote machines.",
+		"zh": "面向多项目开发的桌面工作台，可与多个编程智能体对话，跟进本机和远程主机上的任务。"
+	},
+	"cover": "./cover.webp",
+	"coverZh": "./cover-zh.webp"
+}

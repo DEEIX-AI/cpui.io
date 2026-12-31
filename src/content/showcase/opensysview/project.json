@@ -1,0 +1,12 @@
+{
+	"name": "OpenSysView",
+	"repository": "piz-ewing/OpenSysView",
+	"author": "piz-ewing",
+	"kind": "application",
+	"category": "utilities",
+	"description": {
+		"en": "A Windows utility for analyzing system activity and detecting rootkits.",
+		"zh": "用于分析 Windows 系统活动和检测 Rootkit 的工具。"
+	},
+	"cover": "./cover.webp"
+}
