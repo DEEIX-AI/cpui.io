@@ -3,17 +3,19 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-/** The text of the block that opens at `open`, without its braces. */
+/** A body or parameter list, without its outer braces or parentheses. */
 function block(source, open) {
+	const left = source[open];
+	const right = left === '(' ? ')' : '}';
 	let depth = 0;
 	for (let i = open; i < source.length; i++) {
-		if (source[i] === '{') {
+		if (source[i] === left) {
 			depth++;
-		} else if (source[i] === '}' && --depth === 0) {
+		} else if (source[i] === right && --depth === 0) {
 			return source.slice(open + 1, i);
 		}
 	}
-	throw new Error('unbalanced braces in the catalog');
+	throw new Error(`unclosed ${left} in Rust source`);
 }
 
 function dedent(code) {
@@ -101,20 +103,18 @@ export function rustDocs(root) {
 	}
 
 	/** The public methods declared directly in the `impl` blocks whose header matches `header`. */
-	function methodsOf(header) {
+	function methodsOf(header, files = rustFiles) {
 		const found = [];
-		for (const file of rustFiles) {
+		for (const file of files) {
 			for (const match of file.matchAll(header)) {
 				const open = match.index + match[0].length - 1;
 				const body = block(file, open);
 				// Methods of the block itself are one level deeper than its header.
 				const indent = file.slice(match.index + 1).match(/^ */)[0].length + 4;
-				const declared = new RegExp(
-					`\\n {${indent}}pub (?:const )?fn (\\w+)(?:<[^(]*>)?\\(([^{;]*?)\\)(?: -> [^{]+)? (?:where[^{]*)?\\{`,
-					'g',
-				);
+				const declared = new RegExp(`\\n {${indent}}pub (?:const )?fn (\\w+)(?:<[^(]*>)?\\(`, 'g');
 				for (const fn of body.matchAll(declared)) {
-					const params = fn[2]
+					// Callback types such as FnOnce(&mut Ui) -> R have their own parentheses.
+					const params = block(body, fn.index + fn[0].length - 1)
 						.split(',')
 						.map((p) => p.trim().replace(/\s+/g, ' '))
 						.filter((p) => p && !/^(mut |&mut |&)?self$/.test(p))
@@ -125,8 +125,8 @@ export function rustDocs(root) {
 						doc: docBefore(file, open + 1 + fn.index),
 					});
 				}
-				// Container forwards style methods through a macro: `name(args) => "example";`.
-				const forwarded = body.match(/\n {4}styled! \{([\s\S]*?)\n {4}\}/);
+				// Container and Element forward style methods through `styled!` and `placed!`.
+				const forwarded = body.match(/\n {4}(?:styled|placed)! \{([\s\S]*?)\n {4}\}/);
 				for (const line of forwarded ? forwarded[1].matchAll(/\n {8}(\w+)\(([^)]*)\) =>/g) : []) {
 					found.push({
 						name: line[1],
@@ -142,7 +142,8 @@ export function rustDocs(root) {
 
 	/** The settings of the widget that `ui.<method>` returns, from the type it returns. */
 	function reference(method) {
-		const signature = new RegExp(`\\n\\s*pub fn ${method}\\b[^{]*?-> ([^{]+?)\\s*(?:where[^{]*)?\\{`, 'g');
+		// Match the outer return type even when a generic bound contains `Fn(&T) -> H`.
+		const signature = new RegExp(`\\n\\s*pub fn ${method}\\b[^{]*\\) -> ([^{]+?)\\s*(?:where[^{]*)?\\{`, 'g');
 		for (const file of rustFiles) {
 			for (const match of file.matchAll(signature)) {
 				const before = file.slice(0, match.index);
@@ -155,16 +156,19 @@ export function rustDocs(root) {
 				const element = returned.match(/^Element<[^,]+,[^,]+,\s*(\w+)/);
 				if (element) {
 					const own = methodsOf(new RegExp(`\\nimpl[^{\\n]*Element<[^{\\n]*\\b${element[1]}\\b[^{\\n]*\\{`, 'g'));
-					// Settings shared through a macro, such as the tones of badges and alerts:
-					// `tones!(Badge, …)` stands for the `impl Element<'_, '_, $ty>` in `tones`.
-					const invoked = file.match(new RegExp(`\\n(\\w+)!\\(${element[1]},`));
-					const viaMacro = invoked ? methodsOf(new RegExp(`\\n +impl Element<'_, '_, \\$ty> \\{`, 'g')) : [];
-					return { methods: [...viaMacro, ...own], element: true };
+					// Only read shared settings from the macro invoked for this widget.
+					const invoked = file.match(new RegExp(`\\n(\\w+)!\\(\\s*${element[1]},`));
+					const macro = invoked && file.match(new RegExp(`\\nmacro_rules! ${invoked[1]} \\{`));
+					if (macro) {
+						const body = block(file, macro.index + macro[0].length - 1);
+						own.unshift(...methodsOf(/\n +impl[^{\n]* Element<'_, '_, \$\w+[^{\n]*\{/g, [body]));
+					}
+					return { methods: own, element: true };
 				}
 				const builder = returned.match(/^(\w+)(?:<.*>)?$/);
 				if (builder && /^[A-Z]/.test(builder[1]) && builder[1] !== 'Response') {
 					return {
-						methods: methodsOf(new RegExp(`\\nimpl(?:<[^>]*>)? ${builder[1]}(?:<[^{\\n]*>)? \\{`, 'g')),
+						methods: methodsOf(new RegExp(`\\nimpl(?:<[^{\\n]*>)? ${builder[1]}(?:<[^{\\n]*>)? \\{`, 'g')),
 						element: false,
 					};
 				}

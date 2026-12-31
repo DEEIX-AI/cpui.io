@@ -1,0 +1,13 @@
+{
+	"name": "Send Your Files",
+	"repository": "PinpointTools/SYF-Rewritten",
+	"author": "Pinpoint Tools Team",
+	"license": "GPL-3.0",
+	"kind": "application",
+	"category": "utilities",
+	"description": {
+		"en": "A desktop app for uploading and sharing files with others.",
+		"zh": "用于上传和分享文件的桌面应用。"
+	},
+	"cover": "./cover.webp"
+}

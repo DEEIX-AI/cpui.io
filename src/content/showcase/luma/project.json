@@ -1,0 +1,13 @@
+{
+	"name": "Luma",
+	"repository": "dcbestwords/luma",
+	"author": "dachao",
+	"license": "MIT",
+	"kind": "application",
+	"category": "productivity",
+	"description": {
+		"en": "A Windows launcher that opens apps, bookmarks and settings by name, pinyin or initials.",
+		"zh": "Windows 启动器，输入名称、拼音或首字母即可打开应用、收藏的网址和系统设置。"
+	},
+	"cover": "./cover.webp"
+}
