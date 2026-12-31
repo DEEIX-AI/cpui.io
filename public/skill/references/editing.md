@@ -1,4 +1,26 @@
-# Submit or cancel a text draft
+# Edit and submit text
+
+## Protect single-line values
+
+Single-line inputs normally turn line breaks into spaces. For a token or identifier, reject the entire paste if it contains `\r` or `\n`. The text, selection and undo history stay intact.
+
+```rust
+use cpui::Ui;
+
+fn token_field(ui: &mut Ui<'_>, token: &mut String) -> bool {
+    let field = ui.text_input(token).aria_label("Access token")
+        .password().reject_multiline_paste().response();
+    if field.paste_rejected() {
+        ui.toast("Paste a single line").danger();
+        return false;
+    }
+    field.submitted()
+}
+```
+
+`field.pasted()` signals an attempt, even if the clipboard had no text. Validate the draft before using it. Multiline editors ignore `.reject_multiline_paste()`.
+
+## Submit or cancel a text draft
 
 - Use `ui.text_input(draft).submitted()` for single-line Enter.
 - `ui.textarea` applies typed text then inserts Enter's newline before returning.

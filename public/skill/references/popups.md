@@ -1,13 +1,30 @@
 # Open dialogs and notices
 
-## Confirm a stable target
+## Confirm beside a button
 
-- Dialog IDs span windows' contents even inside `ui.key`. Declare dialogs outside changing rows each pass.
-- Call `ui.open_dialog(id)` on events. Guard conflicting [shortcuts](menus.md).
-- Capture owner ID, record ID and name. On confirmation recheck IDs and skip missing targets.
+Declare the button and its Popconfirm together each pass. Key both by the owner and record so sorting or switching lists cannot redirect a pending removal.
 
 ```rust
-use cpui::{Shortcut, Ui};
+fn remove_member(ui: &mut cpui::Ui<'_>, team: u64, member: u64, name: &str) -> Option<(u64, u64)> {
+    let target = (team, member);
+    ui.key(("remove", target), |ui| {
+        let remove = ui.button("Remove").response();
+        ui.popconfirm(&remove, format!("Remove {name}?"))
+            .cancel("Keep").confirm("Remove").danger().confirmed().then_some(target)
+    })
+}
+```
+
+Only the confirm button returns a target. Escape and outside presses dismiss the panel. On both Popconfirm and AlertDialog, `.danger()` focuses Cancel.
+
+## Confirm after a menu closes
+
+- When a [menu](menus.md) closes on selection, its item cannot anchor a confirmation. Capture the owner ID, record ID and display name on that event, then open an alert outside the list.
+- Declare the alert each pass. Dialog IDs are window-wide, even inside `ui.key`. Guard conflicting shortcuts.
+- For either confirmation, resolve the returned IDs again before removing anything. Skip a missing target and never substitute the current selection.
+
+```rust
+use cpui::Ui;
 
 #[derive(Default)]
 struct Confirm { target: Option<(u64, u64)>, title: String }
@@ -21,26 +38,22 @@ impl Confirm {
             self.title = format!("Remove {name}?");
             ui.open_dialog("remove");
         }
-        let yes = ui.key("confirmation", |ui| {
-            ui.alert_dialog("remove", &self.title).description("This cannot be undone.")
-                .cancel("Keep").confirm("Remove").danger().confirmed()
-        });
+        let yes = ui.alert_dialog("remove", &self.title).w(360)
+            .description("This cannot be undone.")
+            .cancel("Keep").confirm("Remove").danger().confirmed();
         if yes { return self.target.take(); }
         if ui.dialog_dismissed("remove") { self.target = None; }
         None
     }
 }
-
-fn search(ui: &Ui<'_>) -> bool {
-    !ui.is_dialog_open("remove") && ui.shortcut_pressed(Shortcut::command('k'))
-}
 ```
 
-- `alert_dialog(...).danger()` focuses Cancel. Escape cancels, scrim clicks leave alerts open.
+Escape cancels an alert. Clicking its scrim leaves it open.
 
 ## Edit in a modal
 
-- Absolute layers pass clicks through gaps or disabled controls. Use `ui.dialog` for modals.
+- Use `ui.dialog` to block interaction behind an editor. Absolute layers pass clicks through gaps or disabled controls.
+- `.w(...)` sets the panel width in logical pixels on Dialog and AlertDialog. Defaults are 512 and 420 respectively and grow with larger text. Both stay inside the window. Use `.panel(|s| s.p(16).gap(8))` for custom panel styling.
 - Open `ui.sheet(id).title("Edit").side(Side::Right).size(320).children(...)` with `ui.open_dialog(id)`.
 - `ui.drawer(id)` gives a bottom drawer.
 
@@ -57,7 +70,7 @@ impl Edit {
             self.select = true;
             ui.open_dialog("edit");
         }
-        ui.dialog("edit").title("Edit name").children(|ui| {
+        ui.dialog("edit").title("Edit name").w(440).children(|ui| {
             let input = ui.field("Name").children(|ui| ui.text_input(&mut self.draft).response());
             ui.focus_on_open(&input);
             if std::mem::take(&mut self.select) {
@@ -83,24 +96,7 @@ impl Edit {
 - Check `ui.dialog_dismissed(id)` after declaring `ui.dialog` for Escape or scrim clicks.
 - Handle `ui.close_dialog(id)` and alert confirmation separately from dismissal.
 - Keep dialog data valid during fade-out while bodies can run.
-- Check actions on tall scrolling dialogs with errors visible.
-
-## Keep one Escape from dismissing two dialogs
-
-- Declare confirmation before the editor to prevent scrim ID reuse on Escape with motion off.
-
-```rust
-fn discard(ui: &mut cpui::Ui<'_>, draft: &mut String) -> bool {
-    let yes = ui.alert_dialog("discard", "Discard changes?")
-        .confirm("Discard").danger().confirmed();
-    ui.dialog("edit").title("Edit").children(|ui| {
-        ui.text_input(draft).aria_label("Name");
-    });
-    if ui.dialog_dismissed("edit") { ui.open_dialog("discard"); }
-    if ui.dialog_dismissed("discard") { ui.open_dialog("edit"); }
-    yes
-}
-```
+- To confirm discarding edits, open a separately keyed alert on editor dismissal. Preserve the draft and reopen the editor if the alert is dismissed.
 
 ## Place floating content
 
@@ -125,6 +121,7 @@ fn notice(ui: &mut Ui<'_>, applied: bool) -> bool {
 ```
 
 - Post `ui.toast` once. Repeating a visible title or explicit `.key(id)` restarts expiry.
+- Set a shared width with `ui.set_toast_width(320)`.
 - Toasts last 4 seconds, 8 with actions. Hover or focus pauses expiry.
 - Actions close toasts. Tie Undo to the corresponding change.
 - Set toast `.duration(duration)` or use `.persistent()` with `ui.close_toast(id)`.

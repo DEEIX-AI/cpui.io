@@ -2,8 +2,8 @@
 
 ## Share results across windows
 
-- Start workers on events and send before `wake.wake()`. Drain without blocking.
-- Separate overlapping jobs by receiver or reject stale request IDs.
+- Start workers on events with an owned snapshot. Send the result before waking the app.
+- Drop the previous receiver on edits and replacement jobs so late replies cannot overwrite newer input.
 - Desktop `App::update` runs before redraw at startup, wake and after window closure.
 - Overriding `App::update` replaces the default quit on last close.
 
@@ -15,13 +15,14 @@ use std::sync::mpsc::{Receiver, channel};
 struct Report {
     text: String,
     inbox: Option<Receiver<usize>>,
-    count: usize,
+    count: Option<usize>,
 }
 
 impl Report {
     fn drain(&mut self) {
-        if let Some(rx) = &self.inbox {
-            for n in rx.try_iter() { self.count = n; }
+        if let Some(rx) = &self.inbox && let Ok(n) = rx.try_recv() {
+            self.count = Some(n);
+            self.inbox = None;
         }
     }
 }
@@ -34,9 +35,11 @@ impl App for Report {
 
     fn ui(&mut self, ui: &mut Ui<'_>) {
         self.drain();
-        ui.text(format_args!("Count {}", self.count));
         if ui.window() == Window::MAIN {
-            ui.textarea(&mut self.text).aria_label("Source");
+            if ui.textarea(&mut self.text).aria_label("Source").changed() {
+                self.inbox = None;
+                self.count = None;
+            }
             if ui.button("Count").clicked() {
                 let text = self.text.clone();
                 let (tx, rx) = channel();
@@ -53,6 +56,9 @@ impl App for Report {
         } else if ui.button("Done").clicked() {
             ui.close_window();
         }
+        if let Some(count) = self.count {
+            ui.text(format_args!("Count {count}"));
+        }
     }
 }
 ```
@@ -62,6 +68,7 @@ impl App for Report {
 - Closing parents closes children. `ui.request_close()` consults children first.
 - Return false from `App::close_requested(&mut self, window: Window) -> bool` to prompt next UI call.
 - `ui.close_window()` bypasses vetoes. `ui.quit()` exits.
+- In 0.5, `.integrated_title_bar(true)` extends content under window buttons on Windows and Linux as well as macOS. Read `let bar = ui.title_bar_insets();` each pass and give the top row `.min_h(bar.height).pl(bar.left).pr(bar.right).drag_window()`. Use `.integrated_title_bar(cfg!(target_os = "macos"))` to keep system bars elsewhere.
 
 ## Test the host boundary
 
@@ -80,7 +87,7 @@ fn watch_wakes(h: &mut Harness<impl App>) -> Receiver<()> {
 }
 ```
 
-- Install `watch_wakes` before launch. Wait via `recv_timeout` since virtual time cannot await workers.
+- Install `watch_wakes` before clicking Count. Wait via `recv_timeout` then draw `h.frame()`. Virtual time cannot await workers.
 - Read `h.output().open_windows` for `(Window, Options)` pairs including `.parent` on the triggering frame.
 - Check `FrameOutput` fields `request_close`, `close_window`, `quit` or `clipboard` before another frame.
 - Redraw after `h.ctx.set_windows(window, &open)`. Test vetoes via `h.app.close_requested(window)`.
@@ -92,6 +99,7 @@ fn watch_wakes(h: &mut Harness<impl App>) -> Receiver<()> {
 - `ui.file_dialog_outcome("pick")` reports `FileDialogOutcome::Chosen(paths)`, `Cancelled` or `Unavailable`.
 - `FileDialog` offers `open_files()`, `open_folder()` and `save_file().file_name("note.txt")`.
 - Read `ui.dropped_files()` for drops. Copy with `ui.copy_text(value)`.
+- If the UI reports success, [wait for the clipboard result](widgets.md).
 
 ## Schedule without drift
 

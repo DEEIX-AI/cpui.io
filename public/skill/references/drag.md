@@ -32,6 +32,7 @@ fn transfer(ui: &mut Ui<'_>, id: u64) -> (bool, Option<u64>) {
 - For drop tint, cache hover per target and call `ui.request_repaint()` only on changes.
 - `ui.is_dragging()` checks drag state. `ui.drag_payload::<u64>()` borrows the value.
 - For an OS drag use `ui.drag_out(&r, || DragOut::text("Report"))`.
+- In 0.5, `DragOut::files_later(count, prepare)` runs `prepare` on a worker only if a receiver requests the files. Capture owned data on the window thread and move it into the `Send + 'static` closure. Report progress through a channel and a `Waker`.
 
 ## Reorder a slice
 

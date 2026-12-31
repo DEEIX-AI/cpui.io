@@ -7,10 +7,10 @@ use cpui::{Date, Ui};
 
 fn choices(ui: &mut Ui<'_>, enabled: &mut bool, mode: &mut u8, day: &mut Option<Date>) {
     let options = [(0, "List"), (1, "Grid")];
-    ui.checkbox(enabled, "Show details");
+    ui.checkbox(enabled, "Show details").label_left().w_fill();
     ui.select(mode, &options).aria_label("View");
     ui.row().w_fill().gap(8).children(|ui| {
-        ui.date_picker(day).placeholder("No date").w_fill()
+        ui.date_picker(day).placeholder("No date").today_button().w_fill()
             .aria_label("Due date");
         if ui.button("Clear").ghost().clicked() { *day = None; }
     });
@@ -18,14 +18,14 @@ fn choices(ui: &mut Ui<'_>, enabled: &mut bool, mode: &mut u8, day: &mut Option<
 ```
 
 - Name pickers via `.aria_label("View")` or `ui.field("View")`. Separate text leaves them unnamed.
-- `ui.select` fits the widest option plus padding and chevron.
-- `ui.date_picker` budgets template and placeholder. Override widths with `.w(160)` or `.w_fill()`.
-- `ui.select(mode, &options).disabled_options(&[1])` disables option values.
-- `ui.combobox(mode, &options)` filters options and binds one of them.
-- `ui.multi_combobox(&mut choices, &options)` binds a `Vec<V>`.
+- `ui.select` fits the widest option. Use `.disabled_options(&[1])` to disable by value.
+- For optional choices bind `Option<V>`, wrap option values in `Some` and use `.placeholder("None").clearable()`. Clearing resets to `V::default()` for a plain `V`, which may select a real option.
+- `ui.combobox(mode, &options)` filters the list. For a `String`, `.free_text()` also accepts custom values. Enter chooses a highlighted option first.
+- `ui.multi_combobox(&mut choices, &options).clearable()` keeps disabled entries in the bound `Vec<V>` when cleared.
+- On all three pickers, `.groups(&groups)` takes pairs of first option value and heading in option order.
 - `ui.switch(on, "Show")`, `ui.toggle(on, "Show")` and `ui.checkbox(on, "Show")` take `&mut bool`.
 - Use `ui.checkbox(on, "All").indeterminate(partial)` for mixed state.
-- `ui.radio(mode, 0, "List")` selects one value.
+- `ui.radio(mode, 0, "List")` selects one value. For a star rating use `ui.rating(stars).clearable()` with `&mut u8` and zero for unrated.
 - `ui.segmented(mode).children(|g| { g.item(0, "List"); g.item(1, "Grid"); })` binds one choice.
 - `ui.radio_group(mode).horizontal().children(|g| { g.item(0, "List"); })` lays out radios.
 
@@ -35,13 +35,13 @@ fn choices(ui: &mut Ui<'_>, enabled: &mut bool, mode: &mut u8, day: &mut Option<
 - `Date::today()` returns local `Date` with `date.year()`, `date.month()` and `date.day()`.
 - `date.weekday()` gives `u8` from Monday 0 to Sunday 6.
 - `date.add_days(delta)` takes `i64`. `date.days_until(other)` returns `i64`.
-- `Date` displays `2026-03-09` and `Time` displays `09:30`.
+- Parse display values with `"2026-03-09".parse::<Date>()` or `"09:30".parse::<Time>()`. Handle invalid dates and times as errors.
 - `ui.calendar(day)` and `ui.date_picker(day)` support `.min(first).max(last)` on `&mut Option<Date>`.
 - `ui.date_range_picker(&mut span)` and `ui.calendar_range(&mut span)` bind `Option<(Date, Date)>`.
 - `ui.time_input(&mut at).step(15).no_steppers()` uses minutes and `Option<Time>`.
 - `Time::new(9, 30)` returns `Option<Time>`. Read `time.hour()` and `time.minute()`.
 - Partial `time_input` segments bind `None` and expire after an absent frame.
-- Keep partial times across pages in `text_input`. Split `HH:MM` at the colon and pass both numbers to `Time::new`.
+- Keep partial times across pages in a `text_input` draft and parse on Save.
 - `ui.color_picker(&mut color).alpha()` edits `Color` including opacity.
 
 ## Validate on Save and Enter
@@ -115,12 +115,12 @@ fn removable(ui: &mut Ui<'_>, rows: &mut Vec<(u64, String)>, focus: &mut Option<
 ## Edit text
 
 - `ui.text_input(query).icon(IconName::Search).clearable().aria_label("Search")` binds a `String`.
-- `text_input` accepts `.max_length(80)` and `.read_only()`.
+- `.max_length(80).counter()` shows the character budget. A paste can insert only the part that fits. For tokens, [reject multiline pastes](editing.md) and validate the full draft on Save.
 - Size a `text_input` with `.small()` or `.w(180)`.
 - The `.password().revealable()` eye skips Tab.
 - For keyboard access pair a Show button with `ui.text_input(draft).when(!show, |i| i.password())`.
 - `ui.textarea(body)` defaults to three rows. Grow with `.multiline(1).max_rows(5)`.
-- Explicit `textarea` height overrides row counts. Try `.mono().no_wrap().h_fill()` for code.
+- Explicit `textarea` height overrides row counts. Use `.mono().no_wrap().h_fill()` for code or `.break_anywhere()` to wrap long hashes.
 - Intercept [Enter and Escape](editing.md) before building `textarea`.
 - `ui.text_selection(&r).map(|s| s.range())` gives a UTF-8 byte range.
 - `ui.select_text(&r, 0..text.len())` selects without focusing.
@@ -128,15 +128,14 @@ fn removable(ui: &mut Ui<'_>, rows: &mut Vec<(u64, String)>, focus: &mut Option<
 
 ## Save numbers accurately
 
-- `ui.number_input(rate, 0.0..=10.0).step(0.25).decimals(2).w(112)` takes `&mut f64`.
+- `ui.number_input(rate, 0.0..=10.0).step(0.25).decimals(2).suffix("%")` displays the unit separately from the bound `f64`.
 - Fixed/fit `number_input` widths exclude steppers and gaps. Fill includes them.
 - Enabled steppers add Tab stops. `number_input` with `.no_steppers()` retains Up/Down.
 - `number_input` clamps valid edits immediately and rounds fractions for integers.
 - `number_input(...).step(0.5)` sets arrow/button increments without snapping typed values.
 - Focused `number_input` can retain typed text after clamping or immediate rounding.
 - `number_input(...).decimals(2)` displays in-range `2.349` as `2.35` on blur while storing `2.349`.
-- On Save or shortcut round updated numbers to step and display sufficient decimals.
-- After rounding `number_input` use `if r.focused() { ui.clear_focus(); }` to display saved values.
+- If the value must land on a step, round it on Save. In 0.5, the input displays changes to the bound value even while focused.
 - Incomplete numbers can retain prior values. Validate `text_input` drafts for strict precision.
-- `ui.slider(value, 0..=10).step(1)` snaps by step.
+- `ui.slider(value, 0..=10).step(1).marks(&[0, 5, 10]).value_tooltip()` snaps by step. Marks are visual guides.
 - `ui.range_slider(low, high, 0..=10)` uses matching bound types.

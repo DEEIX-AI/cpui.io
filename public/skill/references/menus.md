@@ -73,25 +73,35 @@ fn save(ui: &mut Ui<'_>, dirty: bool) -> bool {
 ## Open anchored menus
 
 - Constrain full-width `ui.menu_bar()` inside shared toolbars.
-- Declare `ui.dropdown_menu(&more)` alongside its trigger each pass.
+- Declare `ui.dropdown_menu(&more)` alongside its trigger each pass. Use `.anchor(&row)` on a dropdown or popover to position it against another widget while the trigger keeps activation and focus.
 - Dropdowns open on press. Release over an item to choose, over the trigger to stay open.
 - From focused dropdowns use Enter, Down, Enter. Opening needn't highlight anything. Escape closes.
 
 ```rust
 use cpui::{Align, IconName, Ui};
 
-fn tools(ui: &mut Ui<'_>, pinned: &mut bool) -> bool {
-    let more = ui.button("More").icon(IconName::More).ghost().response();
-    ui.dropdown_menu(&more).align(Align::End).children(|ui| {
-        if ui.menu_item("Pin").checked(*pinned).clicked() { *pinned = !*pinned; }
-        ui.menu_separator();
-        ui.menu_item("Remove").icon(IconName::Trash).danger().clicked()
-    }).unwrap_or(false)
+fn tools(ui: &mut Ui<'_>, target: (u64, u64), pinned: &mut bool) -> Option<(u64, u64)> {
+    ui.key(("tools", target), |ui| {
+        let more = ui.button("More").icon(IconName::More).ghost().response();
+        ui.dropdown_menu(&more).align(Align::End).children(|ui| {
+            if ui.menu_item("Pin").checked(*pinned).keep_open(false).clicked() {
+                *pinned = !*pinned;
+            }
+            ui.menu_separator();
+            ui.menu_item("Remove").icon(IconName::Trash).danger().clicked().then_some(target)
+        }).flatten()
+    })
 }
 ```
 
-- Even `.checked(false)` keeps the menu open after a click on that item.
-- Group menu items with `ui.menu_label("View")` or `ui.submenu("Move").children(...)`.
-- Capture context targets on secondary press when `ui.context_menu(&r).children(...)` opens.
-- For arbitrary controls use `ui.popover(&r).w(240).children(...)` and `ui.close_popover()` inside.
-- Anchored menu and popover `.children(...)` return `Option<R>`.
+- Pass the owner and record IDs as `target`. Menu item `.danger()` only changes color. Send the returned IDs and row name to a [confirmation outside the menu](popups.md) before removing anything.
+- Items with `.checked(...)` stay open by default, even when unchecked. Use `.keep_open(false)` to close on selection or `.keep_open(true)` to keep an ordinary item open.
+- Group items with `ui.menu_label("View")` or `ui.submenu("Move").children(...)`. Use `.icon_size(16).icon_gap(6)` to match nearby buttons.
+- For arbitrary controls use `ui.popover(&r).w(240).children(...)` and `ui.close_popover()` inside. Dropdown and popover bodies can run during fade-out. Act on clicks or the returned `Option<R>`.
+- For small windows, `Options::new("Tools").popups_outside(true)` lets menus and popovers extend past the window on macOS, Windows and X11. Dialogs stay inside.
+
+## Preserve context and text editing
+
+- Attach `ui.context_menu(&row)` to a keyed row. A secondary press on a child can open it. Use the row's ID even if another row is selected.
+- A nested text input or selectable text keeps its own edit menu. Attaching the context menu directly to the text replaces Copy and other built-in commands.
+- Escape or an outside press, including a right-click, closes a menu or popover. Using a text field's edit menu inside a popover leaves the popover open.

@@ -9,36 +9,55 @@
 - Keyboard activation counts as one button click in `r.clicked()` and `r.clicks()`.
 - `r.double_clicked()` tests `r.clicks() == 2`. `r.secondary_clicked()` fires on right press.
 - `r.pressed()` tracks a hold. `r.released()` includes cancellation.
+- For repeatable actions like zoom, `ui.button("Zoom in").repeat_on_hold().clicked()` fires on mouse press and repeats while held. Touch still activates on release.
+
+## Confirm a clipboard write
+
+Use `ui.copy_button(path)` for automatic feedback. The check mark appears only after the host confirms the copy. For a custom action, read the result once on the next frame using the same key.
+
+```rust
+use cpui::{CopyOutcome, Ui};
+
+fn copy_path(ui: &mut Ui<'_>, path: &str) {
+    if ui.button("Copy path").clicked() {
+        ui.copy_text_with_id("path", path);
+    }
+    match ui.take_copy_result("path") {
+        Some(CopyOutcome::Copied) => { ui.toast("Copied").success(); }
+        Some(CopyOutcome::Failed) => { ui.toast("Copy failed").danger(); }
+        Some(CopyOutcome::Unknown) | None => {}
+    }
+}
+```
+
+`Unknown` means the host cannot confirm the write. Only the last copy in a frame runs. Earlier requests get no reply. Use distinct keys such as `("path", row_id)` for repeated controls.
 
 ## Find an icon
 
 - `ui.icon(IconName::Star).size(16).text_color(t.accent)` sets icon size and tint.
 - Search `IconName::ALL` via `.name()` (Rust spelling) or `.keywords()`.
-- `IconName` actions include `Plus Minus Check Close Edit Trash Copy Save Download Upload Send Undo Redo Refresh`.
-- `IconName` includes `Search Filter Sort More Menu Settings Gear Home List ListTree Table Sidebar Pin`.
-- `IconName` includes `ChevronLeft ChevronRight ChevronUp ChevronDown ArrowLeft ArrowRight ArrowUp ArrowDown`.
-- `IconName` includes `File FilePlus FileText FileImage FileCode FileArchive Folder FolderOpen FolderPlus Archive`.
-- `IconName` includes `Calendar Clock Timer History Bell Mail User Users Eye EyeOff Lock Help Info Warning Error`.
-- `IconName` includes `Sun Moon Palette Image Heart Play Pause Stop Cpu HardDrive Monitor Database Hash Inbox Link`.
 
 ## Show status
 
 ```rust
-use cpui::{IconName, Ui};
+use cpui::Ui;
 
 fn status(ui: &mut Ui<'_>, done: usize, total: usize) {
     let fraction = (total > 0).then(|| done as f64 / total as f64);
-    ui.progress(fraction).aria_label("Completed");
-    ui.badge("Active").primary().icon(IconName::Clock);
+    ui.row().gap(8).children(|ui| {
+        ui.progress_ring(fraction).size(32).aria_label("Completed");
+        ui.statistic("Files processed", done);
+    });
 }
 ```
 
-- `ui.progress` takes a fraction (0 to 1) as `f64` or `Option<f64>`.
+- `ui.progress` and `ui.progress_ring` take a fraction (0 to 1) as `f64` or `Option<f64>`. Pair a warning `.tone(Tone::Warning)` with text for screen readers.
 - Hide indeterminate `ui.progress(None)` and `ui.spinner().size(16)` at idle.
 - Badges and alerts offer `.primary()` (accent), `.success()`, `.warning()`, `.danger()` and `.tone(Tone::Neutral)`.
 - Hide `ui.alert("Try again").title("Offline").danger().closable()` on `.closed()`.
 - Use `ui.empty("No matches").description("Clear the filter")` for empty results.
 - `ui.steps(current).children(|s| { s.item("Review"); s.item("Send"); })` takes a zero-based step.
+- For a history use `ui.timeline().children(|log| { log.item("Sent"); log.item("Delivered"); })`.
 
 ## Switch pages
 
@@ -56,7 +75,7 @@ fn status(ui: &mut Ui<'_>, done: usize, total: usize) {
 - Style `ui.text` with `.font_medium()`, `.font_semibold()`, `.italic()` or `.mono()`.
 - Size `ui.text` with `.text_size(16)` and `.line_height(22)`.
 - Align numbers with `ui.text(n).w_fill().text_align(Align::End).tabular_nums(true)`.
-- For copying use `ui.text(s).selectable()`.
+- For long filenames use `ui.text(name).w(160).truncate_middle().selectable()`. Selecting across the ellipsis copies the hidden text too.
 - `ui.rich_text(|t| { t.bold("New "); t.link("details", 7); }).clicked_key()` gives an optional ID.
 - Supply `ui.rich_text::<()>` without links or tags.
 - Decode once via `Bitmap::from_png(bytes)?`. Enable `jpeg` for JPEG or `webp` for WebP.

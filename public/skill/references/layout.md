@@ -51,7 +51,7 @@ fn filters(ui: &mut Ui<'_>, query: &mut String, pinned: &mut bool) {
 - `ui.row().items_center()` aligns vertically in the middle by default. `.center()` aligns both axes.
 - Across flow use `.items_start()`, `.items_end()`, `.items_stretch()` or child `.self_end()`.
 - Align mixed fonts with `.items_baseline()`.
-- Separate groups via `ui.separator()` or `ui.vertical_separator()`.
+- Separate groups with `ui.separator()`, `ui.vertical_separator()` or `ui.labeled_separator("Earlier")`.
 - `ui.flow().w_fill()` wraps rows. `ui.line_break()` forces breaks.
 - `ui.grid(160)` fits equal columns by minimum width. `ui.grid_cols(3)` fixes count.
 - Span grid columns with `.col_span(2)`, weight with `.col_weights(&[1.0, 2.0, 1.0])`.
@@ -73,7 +73,7 @@ fn filters(ui: &mut Ui<'_>, query: &mut String, pinned: &mut bool) {
 - Test small `t.success.mix(t.foreground, 0.4)` text in both themes.
 - `ui.card()` builds a padded full-width column with border and shadow.
 - Try `.bg_surface().bordered().rounded_md()`. Light theme surface and background are white.
-- `.border(1, t.border).rounded(8)` frames all sides. Use separators for single edges.
+- `.border(1, t.border).rounded(8)` frames all sides. Use `.border_b(1, t.border)` for just the bottom edge.
 - Apply `.hover(|s| s.bg(t.muted))`, `.active(...)` or `.focus_within(...)` after base styles.
 - Default control heights at scale 1 are 24/32/40.
 - Pass unscaled widget font sizes and line heights. `ui.theme()` includes text scaling.

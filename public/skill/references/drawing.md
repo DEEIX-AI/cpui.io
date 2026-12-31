@@ -16,6 +16,30 @@
 - `.track_pointer()` adds frames per canvas hover move. Drags already request frames.
 - Put moving markers on small `.pointer_events_none()` canvases to limit damage and pass presses through.
 
+## Track independent fingers
+
+- For ordinary tap, drag or zoom, keep the default input path. Call `ui.pinch_on(&area)` each pass to receive zoom around a local center.
+- Use `.multi_touch()` for independent fingers. Touches that begin here bypass pointer and pinch gestures. Mouse input still uses `Response`.
+
+```rust
+fn pad(ui: &mut cpui::Ui<'_>) {
+    ui.canvas(240, 120).multi_touch().aria_label("Touch pad").paint(|p| {
+        let ink = p.theme().accent;
+        for finger in p.contacts().active() {
+            p.circle(finger.position, 8.0, 2.0, ink);
+        }
+    });
+}
+```
+
+- After drawing, use `ui.contacts_on(&area)` for either a canvas or a custom area. Track fingers by `id`. Local positions can leave the area.
+- Process `events()` once in the first pass to catch short taps. Discard unfinished strokes on `TouchPhase::Cancel`. Reconcile with `active()` when a control returns after hiding or disabling it, since it can lose touches without a final event.
+
+## Redraw part of a custom area
+
+- Use `ui.custom_area(0, 240, 120).damage(&dirty)` with local logical rectangles covering both old and new ink, including stroke edges. Pass `&[]` when unchanged. Bump `.revision(version)` for a full content change.
+- Keep state changes in `App::ui`. `App::paint` can run several times or be skipped. Cull tiles against `frame.damage_rect()` in physical pixels from the frame origin.
+
 ## Plot a series with a tooltip
 
 ```rust

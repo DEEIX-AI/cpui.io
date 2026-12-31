@@ -1,24 +1,23 @@
 ---
 name: cpui
-description: Build, style, debug and test CPUI desktop apps in Rust with cpui-test.
+description: Use when building or debugging a Rust desktop app with CPUI, or testing its interface headlessly with cpui-test.
 ---
 
 # Build a CPUI app in Rust
 
-This guide matches CPUI 0.4.3. It is served at `https://cpui.io/skill/SKILL.md`.
-Download the linked files once to search them:
+This guide targets CPUI 0.5.0. Check the project's Cargo.toml and Cargo.lock first. Keep its version pins and verify version-specific APIs against the installed crate.
+
+Read only the topics you need from `references/` beside this file. If you are reading [the hosted guide](https://cpui.io/skill/SKILL.md), use the links below. For an offline search, download the references together with this command.
 
 ```sh
-curl -sSf --create-dirs -o "target/cpui-skill/#1.md" \
+curl --fail-early -sSf --create-dirs -o "target/cpui-skill/#1.md" \
   "https://cpui.io/skill/references/{collections,drag,drawing,editing,inputs,layout,menus,navigation,popups,state,tables,testing,widgets}.md"
 ```
 
 ## Before writing code
 
-- Check project commands and preserve Cargo.toml and Cargo.lock pins.
-- For new apps match releases of `cargo add cpui` and `cargo add --dev cpui-test`.
+- For a new Rust 2024 app, use `cargo add cpui@0.5.0` and, for headless tests, `cargo add --dev cpui-test@0.5.0`.
 - Speed up debug drawing with workspace `[profile.dev.package."*"]` and `opt-level = 2`.
-- Check missing APIs in the installed crate source or [cpui.io](https://cpui.io).
 
 ## Build the view each pass
 
@@ -29,7 +28,7 @@ curl -sSf --create-dirs -o "target/cpui-skill/#1.md" \
 - A builder borrows `ui` until its statement ends. End each one with `;` before using `ui` again.
 - Read `let t = ui.theme()` before starting a builder.
 - On `.changed()` read the updated binding.
-- Copy the `Response` from `.response()`. Its `rect()` uses prior layout and starts empty.
+- Get a `Response` with `.response()`. Its `rect()` uses prior layout and starts empty.
 
 ## Keep actions on the right record
 
@@ -87,28 +86,21 @@ pub fn launch() -> Result<(), cpui::Error> {
 ## Find a task
 
 - [Layout](https://cpui.io/skill/references/layout.md) covers sizing, breakpoints, alignment, grids, layers and theme.
-- [Widgets](https://cpui.io/skill/references/widgets.md) covers buttons, icons, badges, sidebar, tabs, text and images.
+- [Widgets](https://cpui.io/skill/references/widgets.md) covers buttons, clipboard feedback, progress, icons, tabs, text and images.
 - [Forms](https://cpui.io/skill/references/inputs.md) covers choices, dates, numbers, Tab, validation and focus after a row is deleted.
-- [Editing](https://cpui.io/skill/references/editing.md) covers inline edits, textarea, Enter, Shift+Enter and Escape.
+- [Editing](https://cpui.io/skill/references/editing.md) covers single-line paste rejection, draft edits, Enter and Escape.
 - [Lists](https://cpui.io/skill/references/collections.md) covers virtual rows, overscan, scroll offsets, jumps and focus.
 - [Tables](https://cpui.io/skill/references/tables.md) covers headers, widths, sorting, selection and right clicks.
-- [Dragging](https://cpui.io/skill/references/drag.md) covers clickable containers, drop targets and reordering.
+- [Dragging](https://cpui.io/skill/references/drag.md) covers drop targets, deferred file drags and reordering.
 - [Navigation](https://cpui.io/skill/references/navigation.md) covers split panes, trees and breadcrumbs.
 - [Menus](https://cpui.io/skill/references/menus.md) covers shortcuts, repeated keys, actions and popovers.
-- [Dialogs](https://cpui.io/skill/references/popups.md) covers confirmation, sheets, tooltips, toasts and Undo.
-- [Runtime](https://cpui.io/skill/references/state.md) covers windows, workers, files, timers and host tests.
-- [Canvas](https://cpui.io/skill/references/drawing.md) covers charts, pointer input, hit tests and gradients.
+- [Dialogs](https://cpui.io/skill/references/popups.md) covers anchored confirmations, modal editors, sheets, toasts and Undo.
+- [Runtime](https://cpui.io/skill/references/state.md) covers window controls, workers, files, timers and host tests.
+- [Canvas](https://cpui.io/skill/references/drawing.md) covers charts, multi-touch, hit testing and partial redraws.
 - [Testing](https://cpui.io/skill/references/testing.md) covers `audit`, gestures, roles, PNGs, themes and time.
 
-## Before you finish
+## Verify the changed behavior
 
-- Run project checks and [`audit(&mut h)`](https://cpui.io/skill/references/testing.md) at usual and minimum sizes in both themes.
-- Inspect PNGs for contrast, clipping, long text, popups and the last row. Write a test for each applicable case below.
-- Keep an edit or selection active while scrolling, sorting, filtering or narrowing the window.
-- Try Delete, Undo or a shortcut after the target leaves the view.
-- Delete the focused row, then the last row. Check that `h.focused()` is an enabled control.
-- Press a shortcut key three times within one frame.
-- Drag back to the start and to each edge. Compare preview and result.
-- Restore saved values by hand and check the unsaved indicator.
-- Follow odd or half-typed input with a shortcut. Compare displayed and stored values.
-- Press a disabled control and check that nothing underneath responds.
+- Run the project's checks. For layout and focus changes, try a narrow window, long labels and both themes. The [testing guide](https://cpui.io/skill/references/testing.md) has an optional focus audit and PNG capture helper.
+- For edits and destructive actions, test the record identity across sorting, filtering and removal. Confirm that Cancel, Undo and rejected input preserve the intended data.
+- For input changes, try keyboard and pointer paths, including disabled controls. For animated views, check that redraws stop or follow a scheduled wake when idle.

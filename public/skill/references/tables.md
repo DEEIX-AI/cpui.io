@@ -14,6 +14,7 @@ fn preview(ui: &mut Ui<'_>, names: &[String], rows: &[Vec<String>],
     if replaced { *active = None; }
     let cols: Vec<_> = names.iter().map(|s| TableColumn::new(s).resizable()).collect();
     let table = ui.table(&cols, rows.len()).selected(active).h_fill().scrollbar_gutter()
+        .striped().empty("No matching rows")
         .show(|row, i| {
             for j in 0..cols.len() {
                 let value = rows[i].get(j).map_or("", String::as_str);
@@ -43,7 +44,7 @@ fn preview(ui: &mut Ui<'_>, names: &[String], rows: &[Vec<String>],
 
 - Table `.selected(&mut active)` binds `Option<usize>`. Add `.selection(&mut picked)` for `BTreeSet<usize>`.
 - Command-click (Ctrl outside macOS) toggles table rows. Shift extends selection.
-- A secondary click activates the row index, keeping a set containing that row or selecting it alone.
+- A secondary click makes the row active. It keeps a selection containing that row or selects it alone.
 - Navigate a table with Up, Down, Home, End and page keys.
 - `table.changed()` reports user selection changes. `table.activated()` gives an index on Enter or double-click.
 - `.sortable()` needs `.sort(&mut sort)` with `Option<Sort>`. The app sorts the rows.
@@ -72,6 +73,7 @@ impl Queue {
         let active = self.active.and_then(id);
         let picked: BTreeSet<_> = self.picked.iter().copied().filter_map(id).collect();
         edit(&mut self.rows);
+        self.target = self.target.filter(|id| self.rows.iter().any(|r| r.id == *id));
         self.rows.sort_by(|a, b| {
             let original = a.id.cmp(&b.id);
             let Some(s) = self.sort else { return original };

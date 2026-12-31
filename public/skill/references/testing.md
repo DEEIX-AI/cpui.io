@@ -126,12 +126,14 @@ fn audit(h: &mut cpui_test::Harness<impl cpui::App>) {
 - Send Alt+Down with `h.shortcut(Shortcut::new(Key::Down).alt())`.
 - Replace text via `h.shortcut(Shortcut::command('a'))` then `h.type_text("new")`.
 - Test simultaneous typing and Enter with `h.ctx.input.text.push_str("day")` just before `h.key(Key::Enter)`.
+- For a keyed clipboard write, capture `let id = h.output().copy_id.unwrap();` on the requesting frame. Set `h.ctx.input.copy_result = Some((id, cpui::CopyOutcome::Failed));` then call `h.frame()`. Verify the UI preserves the source and reports no success.
 
 ## Inspect pixels and themes
 
 - Call `write_png(&h, "preview.png").unwrap()` after interaction. Keep the explicit `Vec<u8>` type.
 - `h.snapshot()` borrows physical pixels in row-major order with RGB in the low 24 bits.
 - Save `h.snapshot().pixels.to_vec()` before more input. Compare antialiased text regions against background.
+- For partial redraws, compare the updated pixels against a fresh harness drawing the same final state. Include the old location of moved content. `h.output().damaged_rects()` gives possible changes in physical pixels for the last frame only.
 
 ```rust
 fn write_png(h: &cpui_test::Harness<impl cpui::App>, path: &str) -> std::io::Result<()> {
@@ -164,7 +166,7 @@ fn appearance(h: &mut Harness<impl App>, dark: bool) {
 
 - `h.now()` gives an `Instant`. `h.output().wake` is an `Option<Instant>`.
 - `h.advance(duration)` follows scheduled frames then draws at destination for tooltip delay or click spacing.
-- `h.settle()` drains immediate repaints and panics on sustained repaint.
+- `h.settle()` drains immediate repaints and panics on sustained repaint. In 0.5 it returns while a spinner is running. Spinners schedule `FrameOutput::wake` instead of continuous `repaint`. Enable `Setup::new().motion(true)` and use `h.advance(duration)` to exercise the timer.
 - Before aiming at a new toast call `h.settle()` then `h.frame()` since `Status` can still have zero height.
 - Move focus away and use `h.leave()` to move the pointer off the toast before testing expiry.
 - Without caret or timer check `!h.output().repaint` and `h.output().wake.is_none()` at idle.
