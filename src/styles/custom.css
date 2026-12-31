@@ -120,10 +120,17 @@ header.header {
 	border-inline-start: 0;
 }
 
+@media (width < 50rem) {
+	:root {
+		--sl-nav-pad-x: 0.75rem;
+		--sl-nav-gap: 0.5rem;
+	}
+}
+
 site-search button[data-open-modal] {
 	height: 2rem;
-	min-width: 12rem;
-	padding-inline: 0.75rem;
+	min-width: 2rem;
+	justify-content: center;
 	border: 0;
 	border-radius: 0.5rem;
 	background: var(--hover);
@@ -131,8 +138,14 @@ site-search button[data-open-modal] {
 	font-size: var(--sl-text-sm);
 	box-shadow: none;
 }
-site-search button[data-open-modal] > svg {
-	display: none;
+@media (min-width: 50rem) {
+	site-search button[data-open-modal] {
+		min-width: 12rem;
+		padding-inline: 0.75rem;
+	}
+	site-search button[data-open-modal] > svg {
+		display: none;
+	}
 }
 site-search button[data-open-modal] kbd {
 	padding: 0;

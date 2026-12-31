@@ -84,6 +84,12 @@ const landing = pagePath(Astro.url.pathname) === '/';
 		line-height: 1.08;
 		color: var(--foreground);
 	}
+	@media (width < 30rem) {
+		.hero h1#_top:lang(zh) {
+			font-size: clamp(1.375rem, 6.75vw, 2rem);
+			line-height: 1.2;
+		}
+	}
 	/* The title breaks between its two halves. */
 	h1 :global(span) {
 		display: inline-block;

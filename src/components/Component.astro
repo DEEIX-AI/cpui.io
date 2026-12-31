@@ -24,6 +24,8 @@ const headings = componentHeadings(component, chinese, {
 });
 const local = (english: string) => translate(english, chinese);
 const method = component.method;
+// The catalog measurement includes a 16px margin on each side of the ink.
+const margin = 16;
 
 // Widgets that open a popup get a taller stage so that the popup fits in the canvas. Popups too
 // tall to fit below a centered widget are anchored at the top; the rest stay centered, as do
@@ -58,15 +60,16 @@ const scrolls = stages.scrolls.includes(method);
 		<section class="not-content example">
 			{heading && <h2 id={heading.slug}>{heading.text}</h2>}
 			<div class="demo">
-				<div
-					class:list={['live-stage', 'stage', { tall, anchored, low: low(row.what) }]}
-					data-row={row.index}
-					data-ink={[widget.x, widget.y, widget.width - 32, widget.height - 32].join(' ')}
-					data-label={`${widget.api}: ${widget.what}`}
-					data-scrolls={scrolls ? '' : undefined}
-				>
-					{/* Reserves the widget's room before the canvas has drawn. */}
-					<div class="room" style={`width: ${widget.width}px; height: ${widget.height}px`} />
+				<div class="viewport">
+					<div
+						class:list={['live-stage', 'stage', { tall, low: low(row.what) }]}
+						style={`min-width: ${widget.width}px; height: ${widget.height}px`}
+						data-row={row.index}
+						data-top={anchored ? margin : undefined}
+						data-ink={[widget.x, widget.y, widget.width - 2 * margin, widget.height - 2 * margin].join(' ')}
+						data-label={`${widget.api}: ${widget.what}`}
+						data-scrolls={scrolls ? '' : undefined}
+					/>
 				</div>
 				<div class="source">
 					<Code code={snippets[row.index]!.code} lang="rust" />
@@ -125,16 +128,10 @@ const scrolls = stages.scrolls.includes(method);
 	// Gives each example a canvas that CPUI draws its catalog row into, once it comes into view.
 	import { showRow, supported } from '../lib/live';
 
-	/** The margin the room keeps around the widget, in CSS pixels. */
-	const margin = 16;
-
 	function show(stage: HTMLElement) {
-		const top = stage.classList.contains('anchored')
-			? parseFloat(getComputedStyle(stage).paddingTop) + margin
-			: undefined;
-		// The area the row draws, without the room's margin.
+		const top = stage.dataset.top;
 		const ink = new Float32Array(stage.dataset.ink!.split(' ').map(Number));
-		return showRow(stage, Number(stage.dataset.row), ink, top);
+		return showRow(stage, Number(stage.dataset.row), ink, top === undefined ? undefined : Number(top));
 	}
 
 	// Runs on every page the site navigates to, not only the first.
@@ -210,24 +207,20 @@ const scrolls = stages.scrolls.includes(method);
 		border-radius: 0.5rem;
 		overflow: hidden;
 	}
-	.stage {
-		display: flex;
-		min-height: 11rem;
-		padding: 1.5rem;
+	/* Scroll the whole canvas when the example is wider than the page. The padding lets
+	   touch users pan without dragging the widget. */
+	.viewport {
 		overflow-x: auto;
+		padding-block: 1.5rem;
+	}
+	.stage {
+		min-height: 8rem;
 	}
 	.stage.tall {
 		min-height: 24rem;
 	}
 	.stage.tall.low {
 		min-height: 12rem;
-	}
-	.room {
-		flex: none;
-		margin: auto;
-	}
-	.stage.anchored .room {
-		margin-top: 0;
 	}
 	.source {
 		max-height: 22rem;
