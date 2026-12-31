@@ -1,0 +1,12 @@
+{
+	"name": "Tock",
+	"repository": "whys-sf/tock",
+	"author": "whys-sf",
+	"kind": "application",
+	"category": "productivity",
+	"description": {
+		"en": "A local-first to-do app that organizes tasks by project.",
+		"zh": "按项目整理任务的待办应用，数据保存在本机。"
+	},
+	"cover": "./cover.webp"
+}

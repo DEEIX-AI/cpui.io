@@ -1,5 +1,5 @@
 {
-	"anchored": ["color_picker", "date_picker", "popover", "dropdown_menu", "menu_bar"],
+	"anchored": ["color_picker", "date_picker", "popover", "popconfirm", "dropdown_menu", "menu_bar"],
 	"centered": [
 		"select",
 		"combobox",
@@ -15,6 +15,7 @@
 	],
 	"scrolls": ["list", "table", "scroll"],
 	"compact": {
-		"popover": ["Popover: click outside or press Esc to close", "Alignment", "Side"]
+		"popover": ["Popover: click outside or press Esc to close", "Alignment", "Side"],
+		"popconfirm": ["Popconfirm"]
 	}
 }

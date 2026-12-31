@@ -1,0 +1,13 @@
+{
+	"name": "Arco",
+	"repository": "PPBOND/arco",
+	"author": "PPBOND",
+	"license": "MIT",
+	"kind": "application",
+	"category": "developer-tools",
+	"description": {
+		"en": "A desktop app for coordinating AI coding agents and managing projects and conversations.",
+		"zh": "用于编排 AI 编程智能体、管理项目和会话的桌面应用。"
+	},
+	"cover": "./cover.webp"
+}

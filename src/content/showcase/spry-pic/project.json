@@ -1,0 +1,13 @@
+{
+	"name": "SpryPic",
+	"repository": "leesing/spry-pic",
+	"author": "Leesing",
+	"license": "MIT",
+	"kind": "application",
+	"category": "graphics-design",
+	"description": {
+		"en": "A Windows app for compressing images and adding watermarks in batches, entirely offline.",
+		"zh": "可在 Windows 上离线批量压缩图片、添加水印的工具。"
+	},
+	"cover": "./cover.webp"
+}

@@ -1,0 +1,13 @@
+{
+	"name": "RestSend IM",
+	"repository": "restsend/restsend-im",
+	"author": "restsend",
+	"license": "MIT",
+	"kind": "application",
+	"category": "social-networking",
+	"description": {
+		"en": "A self-hosted messaging platform with a desktop client for private and group chats across devices.",
+		"zh": "可自行部署的即时通讯平台，桌面客户端支持私聊、群聊和多设备消息同步。"
+	},
+	"cover": "./cover.webp"
+}

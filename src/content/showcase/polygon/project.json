@@ -1,0 +1,13 @@
+{
+	"name": "Polygon",
+	"repository": "mfshaho/polygon",
+	"author": "mfshaho",
+	"license": "GPL-3.0",
+	"kind": "application",
+	"category": "utilities",
+	"description": {
+		"en": "A Windows app for customizing PlayStation controller settings.",
+		"zh": "用于在 Windows 上调整 PlayStation 手柄设置的应用。"
+	},
+	"cover": "./cover.webp"
+}

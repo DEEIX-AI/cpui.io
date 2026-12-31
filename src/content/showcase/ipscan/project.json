@@ -1,0 +1,12 @@
+{
+	"name": "IPScan",
+	"repository": "dhjz/ipscan",
+	"author": "dhjz",
+	"kind": "application",
+	"category": "developer-tools",
+	"description": {
+		"en": "A Windows app for viewing devices and open ports on a local network.",
+		"zh": "用于查看局域网设备和开放端口的 Windows 应用。"
+	},
+	"cover": "./cover.webp"
+}
