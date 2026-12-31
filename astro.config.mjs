@@ -126,6 +126,7 @@ export default defineConfig({
 					translations: { 'zh-CN': '组件' },
 					items: [
 						page('Overview', '总览', 'components'),
+						page('Window', '窗口', 'components/window'),
 						...components
 							.toSorted((a, b) => a.title.localeCompare(b.title))
 							.map((c) => ({
