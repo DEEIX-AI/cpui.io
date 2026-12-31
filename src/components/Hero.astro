@@ -1,20 +1,19 @@
 ---
 // The opening of a page: on the landing page the release, what CPUI is, and where to start.
 import { LinkButton } from '@astrojs/starlight/components';
-import { isChinese, localized, pagePath } from '../lib/site';
+import { pagePath, repository } from '../lib/site';
 
 const { data } = Astro.locals.starlightRoute.entry;
 const { title = data.title, tagline, actions = [] } = data.hero ?? {};
-const chinese = isChinese(Astro.locals.starlightRoute.locale);
-const roadmap = localized('/guides/roadmap/', chinese);
+const version = '0.5.0';
 // The release is announced on the landing page only.
 const landing = pagePath(Astro.url.pathname) === '/';
 ---
 
 <div class="hero">
 	{landing && (
-		<a class="release" href={roadmap}>
-			<span>v0.4.3</span>
+		<a class="release" href={`${repository}/releases/tag/v${version}`}>
+			<span>v{version}</span>
 			{Astro.locals.t('site.hero.release')}
 			<svg viewBox="0 0 16 16" aria-hidden="true">
 				<path d="M6 4l4 4-4 4" />
