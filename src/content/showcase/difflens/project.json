@@ -1,0 +1,13 @@
+{
+	"name": "DiffLens",
+	"repository": "P-CAmilE/DiffLens",
+	"author": "P-CAmilE",
+	"license": "GPL-3.0",
+	"kind": "application",
+	"category": "developer-tools",
+	"description": {
+		"en": "A Git desktop client for reviewing changes side by side and committing selected lines.",
+		"zh": "可并排审阅改动、按行选择提交内容的 Git 桌面客户端。"
+	},
+	"cover": "./cover.webp"
+}

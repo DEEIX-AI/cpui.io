@@ -18,9 +18,9 @@ const sections = [
 
 <div class="header">
 	<nav class="links" aria-label={t('site.nav.label')}>
-		<a class="brand" href={localized('/', chinese)}>
+		<a class="brand" aria-label="CPUI" href={localized('/', chinese)}>
 			<Logo class="mark" />
-			CPUI
+			<span class="sl-hidden md:sl-block">CPUI</span>
 		</a>
 		{sections.map((link) => (
 			<a href={localized(link.href, chinese)} aria-current={link.current ? 'page' : undefined}>
@@ -198,5 +198,22 @@ const sections = [
 	}
 	:global([data-theme='dark']) .when-dark {
 		display: block;
+	}
+	@media (width < 50rem) {
+		.header {
+			gap: 0.5rem;
+		}
+		.links {
+			gap: 0;
+			overflow-x: auto;
+			scrollbar-width: none;
+		}
+		.links a {
+			padding-inline: 0.3125rem;
+		}
+		.links .brand {
+			margin: 0;
+			padding-inline-start: 0;
+		}
 	}
 </style>

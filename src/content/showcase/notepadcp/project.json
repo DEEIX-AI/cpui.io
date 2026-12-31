@@ -1,0 +1,13 @@
+{
+	"name": "NotepadCP",
+	"repository": "cpnotepad/notepadcp",
+	"author": "BangLiu",
+	"license": "MIT",
+	"kind": "application",
+	"category": "utilities",
+	"description": {
+		"en": "A native text and code editor with familiar Notepad++ workflows.",
+		"zh": "一款沿用 Notepad++ 操作习惯的原生文本和代码编辑器。"
+	},
+	"cover": "./cover.webp"
+}

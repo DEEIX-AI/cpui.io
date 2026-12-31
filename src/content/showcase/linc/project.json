@@ -1,0 +1,12 @@
+{
+	"name": "Linc",
+	"repository": "liyang8246/linc",
+	"author": "liyang8246",
+	"kind": "application",
+	"category": "developer-tools",
+	"description": {
+		"en": "A lightweight, clean EasyTier mesh networking client built with Rust and CPUI.",
+		"zh": "基于 Rust + CPUI 的轻量简洁的 EasyTier 组网客户端。"
+	},
+	"cover": "./cover.webp"
+}

@@ -11,3 +11,4 @@ src/data/
 src/content/docs/**/*.mdx
 src/content/docs/icons/
 src/content/docs/zh-cn/icons/
+public/.well-known/skills/
