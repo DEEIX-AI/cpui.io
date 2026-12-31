@@ -124,13 +124,17 @@ export function writeComponentPages(site, components, zh) {
 		const index = [
 			'---',
 			`title: ${chinese ? '组件' : 'Components'}`,
-			`description: ${chinese ? 'CPUI 的全部组件，由 CPUI 自己绘制。' : 'Every CPUI widget, drawn by CPUI itself.'}`,
+			`description: ${chinese ? 'CPUI 窗口参考和组件交互示例。' : 'Window management and live examples of CPUI widgets.'}`,
 			'---',
 			`import ComponentIndex from '${up}/components/ComponentIndex.astro';`,
 			'',
 			chinese
-				? '每个组件页上的画面均由 CPUI 在 CPU 上实时绘制，网页不做任何修饰。代码取自 `catalog` 示例，可用 `cargo run --release -p cpui --example catalog` 运行。'
-				: 'Every example on these pages is drawn live by CPUI on the CPU, with nothing added by the page. The\ncode comes from the `catalog` example; run it with `cargo run --release -p cpui --example catalog`.',
+				? '设置标题栏、恢复窗口位置或管理多个窗口，见[窗口](./window/)。'
+				: 'See [Window](./window/) to set up a title bar, restore window positions or manage multiple windows.',
+			'',
+			chinese
+				? '下方的组件示例由 CPUI 在 CPU 上实时绘制。代码取自 `catalog` 示例，可用 `cargo run --release -p cpui --example catalog` 运行。'
+				: 'CPUI draws the widgets below live on the CPU. The code comes from the `catalog` example. Run it with `cargo run --release -p cpui --example catalog`.',
 			'',
 			'<ComponentIndex />',
 			'',
